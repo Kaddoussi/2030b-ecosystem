@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2030B Ecosystem — A complete human by 2030</title>
+<meta name="description" content="A long-term educational and innovation ecosystem of 10 projects, 30 books and 10 currencies — one for each dimension of a complete human. Founded by Maher." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81' },
+          ink:   { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' }
+        },
+        fontFamily: {
+          sans:   ['Inter','system-ui','sans-serif'],
+          display:['"Space Grotesk"','Inter','sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body data-prefix="" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+
+<div data-shell></div>
+
+<!-- ============== HERO ============== -->
+<section class="relative pt-32 pb-24 overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="orb orb-1 w-[420px] h-[420px] -top-20 -left-20"></div>
+  <div class="orb orb-2 w-[360px] h-[360px] top-40 right-0"></div>
+  <div class="orb orb-3 w-[300px] h-[300px] bottom-0 left-1/3"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+    <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
+      <div data-rv="up">
+        <span class="inline-flex items-center gap-2 chip chip-smarter">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 10 projects · 30 books · 10 currencies
+        </span>
+        <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight mt-5 leading-[1.05] text-slate-900 dark:text-white">
+          A complete human <br/>
+          <span class="gradient-shift">by 2030.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-600 dark:text-slate-300 max-w-xl">
+          The 2030B Ecosystem is a long-term educational and innovation platform.
+          Ten projects — one for each dimension of being human — each with its own books,
+          tools, currency and SelfAI module. Built by <strong>Maher</strong> as servant, not repairer.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="pages/start-here.html" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+            Start here <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="pages/ecosystem.html" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4"></i> Tour the ecosystem
+          </a>
+        </div>
+        <div class="mt-10 grid grid-cols-3 gap-6 max-w-md">
+          <div><div class="font-display font-bold text-3xl gt-smarter"><span data-counter="10">0</span></div><div class="text-xs uppercase tracking-widest text-slate-500 mt-1">Projects</div></div>
+          <div><div class="font-display font-bold text-3xl gt-creater"><span data-counter="30">0</span></div><div class="text-xs uppercase tracking-widest text-slate-500 mt-1">Books</div></div>
+          <div><div class="font-display font-bold text-3xl gt-kinder"><span data-counter="10">0</span></div><div class="text-xs uppercase tracking-widest text-slate-500 mt-1">Currencies</div></div>
+        </div>
+      </div>
+
+      <!-- Hero visual: rotating mandala of project logos -->
+      <div class="relative" data-rv="zoom">
+        <div class="aspect-square max-w-[520px] mx-auto relative">
+          <div class="absolute inset-0 conic-spin rounded-full"></div>
+          <div class="absolute inset-8 glass rounded-full flex items-center justify-center breath">
+            <span data-b30-logo="master" data-size="280" class="block"></span>
+          </div>
+          <!-- 10 floating project chips arranged radially -->
+          <div id="hero-orbits" class="absolute inset-0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // place 10 project icons radially around the master logo
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('hero-orbits');
+    if (!host || !window.B30Logos) return;
+    const slugs = window.B30Logos.PROJECTS.map(p => p.slug);
+    const r = 46; // % from center
+    host.innerHTML = slugs.map((s, i) => {
+      const ang = (i / slugs.length) * Math.PI * 2 - Math.PI / 2;
+      const x = 50 + Math.cos(ang) * r;
+      const y = 50 + Math.sin(ang) * r;
+      return `<a href="pages/project-${s}.html" class="absolute -translate-x-1/2 -translate-y-1/2 hover:scale-110 transition tilt"
+        style="left:${x}%; top:${y}%;" aria-label="Project ${s}">
+        <span data-b30-project="${s}" data-size="56" class="block float-y" style="animation-delay:${i*-.6}s"></span>
+      </a>`;
+    }).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<!-- ============== EQUATION STRIP ============== -->
+<section class="py-10 border-y border-slate-200/60 dark:border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <p class="text-center text-sm uppercase tracking-[0.3em] text-slate-500 mb-6">The 2030B equation</p>
+    <p class="text-center font-display text-2xl sm:text-3xl lg:text-4xl text-slate-900 dark:text-white">
+      Complete Human =
+      <span class="gt-smarter">Smart</span> +
+      <span class="gt-honester">Honest</span> +
+      <span class="gt-healthier">Healthy</span> +
+      <span class="gt-creater">Creative</span> +
+      <span class="gt-kinder">Kind</span> +
+      <span class="gt-braver">Brave</span> +
+      <span class="gt-wiser">Wise</span> +
+      <span class="gt-fairer">Fair</span> +
+      <span class="gt-freer">Free</span> +
+      <span class="gt-grateful">Grateful</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============== 10 PROJECTS GRID ============== -->
+<section class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl" data-rv="up">
+      <span class="chip chip-smarter">10 Projects</span>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl mt-4 text-slate-900 dark:text-white tracking-tight">
+        One project for each dimension of being human.
+      </h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">
+        Every project carries the same DNA: a tool (not a mandate), a Quranic anchor,
+        a four-level progression, daily exercises, a SelfAI module, and a complementary currency.
+      </p>
+    </div>
+
+    <div id="projects-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 stagger" data-rv="up"></div>
+
+    <div class="mt-10 text-center">
+      <a href="pages/projects.html" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+        Compare all 10 projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('projects-grid');
+    if (!grid || !window.B30Logos) return;
+    grid.innerHTML = window.B30Logos.PROJECTS.map(p => `
+      <a href="pages/project-${p.slug}.html" class="group glass rounded-2xl p-5 hover:-translate-y-1 transition relative overflow-hidden tilt">
+        <span class="absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-20 group-hover:opacity-40 transition" style="background:radial-gradient(circle, ${p.color}, transparent 70%)"></span>
+        <div class="flex items-start gap-3 relative">
+          <span data-b30-project="${p.slug}" data-size="56" class="block shrink-0"></span>
+          <div>
+            <div class="text-xs uppercase tracking-widest text-slate-500">${p.dim}</div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-0.5">${p.name}</h3>
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 relative">${p.verseEn}</p>
+        <div class="mt-4 flex items-center justify-between text-xs relative">
+          <span class="chip chip-${p.slug}">${p.currency}</span>
+          <span class="text-slate-500">${p.status} · ${p.year}</span>
+        </div>
+      </a>`).join('');
+    window.B30Logos.renderAuto();
+    if (window.lucide) lucide.createIcons();
+  });
+</script>
+
+<!-- ============== PRINCIPLES ============== -->
+<section class="py-24 bg-slate-50 dark:bg-slate-900/40 relative overflow-hidden">
+  <div class="absolute inset-0 mesh-bg opacity-50"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+    <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-start">
+      <div data-rv="right">
+        <span class="chip chip-honester">7 Principles</span>
+        <h2 class="font-display font-bold text-4xl lg:text-5xl mt-4 text-slate-900 dark:text-white tracking-tight">
+          Servants, not repairers.
+        </h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-lg">
+          The 2030B Ecosystem operates on seven non-negotiable principles. They protect the
+          dignity of the people we build with — and the integrity of what we build.
+        </p>
+        <a href="pages/principles.html" class="mt-6 inline-flex items-center gap-2 link-underline text-indigo-500 font-semibold">
+          Read all seven <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <ol class="space-y-3" data-rv="left">
+        ${''}
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-smarter">01</span><div><div class="font-semibold text-slate-900 dark:text-white">Servant, not repairer</div><div class="text-sm text-slate-500">Humans are not broken; we offer tools to grow.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-honester">02</span><div><div class="font-semibold text-slate-900 dark:text-white">No judgment</div><div class="text-sm text-slate-500">Every level of progress is welcome.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-healthier">03</span><div><div class="font-semibold text-slate-900 dark:text-white">Systems over people</div><div class="text-sm text-slate-500">Fix processes, not personalities.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-creater">04</span><div><div class="font-semibold text-slate-900 dark:text-white">Inherent capacity</div><div class="text-sm text-slate-500">Every human already carries the gift.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-kinder">05</span><div><div class="font-semibold text-slate-900 dark:text-white">Tools, not mandates</div><div class="text-sm text-slate-500">Use, change, or ignore — your choice.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-wiser">06</span><div><div class="font-semibold text-slate-900 dark:text-white">Respectful language</div><div class="text-sm text-slate-500">Words shape who we believe we are.</div></div></li>
+        <li class="glass rounded-xl p-4 flex gap-3"><span class="font-display font-bold text-lg gt-grateful">07</span><div><div class="font-semibold text-slate-900 dark:text-white">God first, then human</div><div class="text-sm text-slate-500">Decisions are made with humility.</div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CURRENCIES ============== -->
+<section class="py-24 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mx-auto text-center" data-rv="up">
+      <span class="chip chip-creater">10 Currencies</span>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl mt-4 text-slate-900 dark:text-white tracking-tight">
+        Credits that grow with you.
+      </h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">
+        Each project mints its own credit — a quiet way to measure practice, contribution and reciprocity.
+      </p>
+    </div>
+    <div id="currencies-strip" class="mt-12 grid grid-cols-2 sm:grid-cols-5 gap-6" data-rv="up"></div>
+    <div class="text-center mt-10">
+      <a href="pages/currencies.html" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+        Currency reference <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('currencies-strip');
+    if (!host || !window.B30Logos) return;
+    host.innerHTML = window.B30Logos.CURRENCIES.map(c => `
+      <a href="pages/currencies.html#${c.symbol.toLowerCase()}" class="flex flex-col items-center gap-2 group">
+        <span data-b30-currency="${c.symbol}" data-size="72" class="block group-hover:scale-110 transition"></span>
+        <span class="text-xs uppercase tracking-widest text-slate-500">${c.projectName.replace('Be ','')}</span>
+      </a>`).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<!-- ============== JOURNEYS ============== -->
+<section class="py-24 bg-slate-50 dark:bg-slate-900/40 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl" data-rv="up">
+      <span class="chip chip-fairer">6 Journeys</span>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl mt-4 text-slate-900 dark:text-white tracking-tight">Pick your way in.</h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">Whether you read, learn, build, teach, partner or contribute — there's a clear next step for you.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger" data-rv="up">
+      <a href="pages/journey-reader.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="book-open" class="w-6 h-6 text-indigo-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Reader</h3><p class="text-sm text-slate-500 mt-1">Curious mind, weekend reader, 1-2 books a year.</p></a>
+      <a href="pages/journey-learner.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="graduation-cap" class="w-6 h-6 text-cyan-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Learner</h3><p class="text-sm text-slate-500 mt-1">Daily exercises with the SelfAI of one project.</p></a>
+      <a href="pages/journey-builder.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="hammer" class="w-6 h-6 text-emerald-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Builder</h3><p class="text-sm text-slate-500 mt-1">Ship a module, tool or web-book chapter.</p></a>
+      <a href="pages/journey-educator.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="school" class="w-6 h-6 text-amber-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Educator</h3><p class="text-sm text-slate-500 mt-1">Teach a project to your students or cohort.</p></a>
+      <a href="pages/journey-partner.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="handshake" class="w-6 h-6 text-pink-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Partner</h3><p class="text-sm text-slate-500 mt-1">Pilot 2030B with an organization or community.</p></a>
+      <a href="pages/journey-contributor.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="users" class="w-6 h-6 text-violet-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Contributor</h3><p class="text-sm text-slate-500 mt-1">Translate, code, mentor, edit, design.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ROADMAP ============== -->
+<section class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 stars opacity-50"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+    <div class="text-center max-w-2xl mx-auto" data-rv="up">
+      <span class="chip chip-wiser">2025 → 2030</span>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl mt-4 text-slate-900 dark:text-white tracking-tight">A six-year roadmap.</h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">One project lands per year. By 2030 the full ecosystem stands.</p>
+    </div>
+    <div class="mt-14 relative">
+      <div class="absolute left-0 right-0 top-1/2 h-0.5 bg-gradient-to-r from-indigo-500 via-cyan-500 to-pink-500 opacity-30"></div>
+      <div class="grid grid-cols-3 lg:grid-cols-6 gap-3 relative">
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gt-smarter">2025</div><div class="text-xs text-slate-500 mt-1">Be Smarter <span class="text-emerald-500">●</span></div></div>
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gt-honester">2026</div><div class="text-xs text-slate-500 mt-1">Be Honester <span class="text-amber-500">●</span></div></div>
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gt-healthier">2027</div><div class="text-xs text-slate-500 mt-1">Be Healthier</div></div>
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gt-creater">2028</div><div class="text-xs text-slate-500 mt-1">Be Creater</div></div>
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gt-kinder">2029</div><div class="text-xs text-slate-500 mt-1">Be Kinder</div></div>
+        <div class="glass rounded-xl p-4 text-center"><div class="font-display font-bold text-lg gradient-shift">2030</div><div class="text-xs text-slate-500 mt-1">Full ecosystem</div></div>
+      </div>
+    </div>
+    <div class="text-center mt-10">
+      <a href="pages/roadmap.html" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">See the full roadmap <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA / JOIN ============== -->
+<section class="py-24 relative">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="glass rounded-3xl p-10 lg:p-16 relative overflow-hidden">
+      <div class="absolute inset-0 aurora"></div>
+      <div class="relative text-center">
+        <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight">
+          Walk the first 5 minutes with us.
+        </h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+          Pick a journey, get one tiny daily practice, and decide if 2030B feels like home.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="pages/start-here.html" class="btn-primary rounded-xl px-6 py-3 text-sm font-semibold inline-flex items-center gap-2">Start here <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          <a href="pages/join.html" class="btn-ghost rounded-xl px-6 py-3 text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="log-in" class="w-4 h-4"></i> Join a journey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-shell-foot></div>
+
+<script src="js/logos.js"></script>
+<script src="js/megamenu.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

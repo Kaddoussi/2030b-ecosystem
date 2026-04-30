@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 30 Books · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="orb orb-2 w-[400px] h-[400px] -top-20 right-0"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-creater"><i data-lucide="library" class="w-3.5 h-3.5"></i> 30 Books</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">The 30 Books library.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">Three books per project, ten projects. Each book is the doorway to a dimension of being human.</p>
+  </div>
+</section>
+
+<section id="by-project" class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">Browse by project</h2>
+    <div id="books-by-project" class="mt-8 space-y-12"></div>
+  </div>
+</section>
+
+<section id="by-journey" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">Browse by journey</h2>
+    <p class="mt-2 text-slate-500">A reading order shaped by where you are.</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="journey-reader.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="book-open" class="w-6 h-6 text-indigo-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Reader</h3><p class="text-sm text-slate-500 mt-1">Books 01, 04, 13, 19, 28 — five doorways across five dimensions.</p></a>
+      <a href="journey-learner.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="graduation-cap" class="w-6 h-6 text-cyan-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Learner</h3><p class="text-sm text-slate-500 mt-1">Pick one project's three books + the SelfAI module.</p></a>
+      <a href="journey-builder.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="hammer" class="w-6 h-6 text-emerald-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Builder</h3><p class="text-sm text-slate-500 mt-1">Books 02, 11, 23 — make-and-ship oriented.</p></a>
+      <a href="journey-educator.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="school" class="w-6 h-6 text-amber-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Educator</h3><p class="text-sm text-slate-500 mt-1">Books 03, 14, 21 — teaching with mercy and depth.</p></a>
+      <a href="journey-partner.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="handshake" class="w-6 h-6 text-pink-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Partner</h3><p class="text-sm text-slate-500 mt-1">Books 09, 24, 27 — institutions, justice, freedom.</p></a>
+      <a href="journey-contributor.html" class="glass rounded-2xl p-6 tilt"><i data-lucide="users" class="w-6 h-6 text-violet-500"></i><h3 class="font-display font-bold text-lg mt-3 text-slate-900 dark:text-white">Contributor</h3><p class="text-sm text-slate-500 mt-1">Books 12, 18, 29 — process, courage, generosity.</p></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const BOOKS = {
+    smarter:   ['The Reasoning Mind','Tools of Thought','Thinking in Public'],
+    honester:  ['The Inner Witness','Promises We Keep','Honest Conflict'],
+    healthier: ['Bodies Are Not Machines','A Smaller Day','Resting Well'],
+    creater:   ['The Idle Imagination','Make a Tiny Thing','Critique Without Cruelty'],
+    kinder:    ['Kindness Is a Skill','How to Sit With Someone','Mercy Without Burnout'],
+    braver:    ['The Smallest Brave Thing','After Failure','Brave Together'],
+    wiser:     ['The Slow Knower','Asking Better Questions','Wisdom in Public'],
+    fairer:    ['A Smaller Justice','Repair Before Reform','Power, Honestly'],
+    freer:     ['The Quiet Cage','From Reaction to Choice','Free People, Free Systems'],
+    grateful:  ['Already Given','Letters of Thanks','Enough']
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('books-by-project');
+    if (!host || !window.B30Logos) return;
+    let n = 0;
+    host.innerHTML = window.B30Logos.PROJECTS.map(p => {
+      const titles = BOOKS[p.slug] || [];
+      const cards = titles.map(t => {
+        n++;
+        const num = String(n).padStart(2,'0');
+        return `<a href="book.html#${p.slug}-${num}" class="glass rounded-xl p-5 tilt block">
+          <div class="text-xs uppercase tracking-widest text-slate-500">Book ${num}</div>
+          <h4 class="font-display font-bold text-lg mt-1 text-slate-900 dark:text-white">${t}</h4>
+          <span class="chip chip-${p.slug} mt-3">${p.name.replace('Be ','')}</span>
+        </a>`;
+      }).join('');
+      return `<div>
+        <div class="flex items-center gap-3"><span data-b30-project="${p.slug}" data-size="40"></span><h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">${p.name}</h3></div>
+        <div class="mt-4 grid sm:grid-cols-3 gap-4">${cards}</div>
+      </div>`;
+    }).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

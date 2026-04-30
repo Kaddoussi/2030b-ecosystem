@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2030B Ecosystem — Practice-led variant</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-prefix="" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-28 pb-20 relative overflow-hidden">
+  <div class="absolute inset-0 mesh-bg opacity-40"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center">
+    <div data-rv="up">
+      <span class="chip chip-honester"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Practice-led home</span>
+      <h1 class="font-display font-bold text-5xl lg:text-7xl mt-4 leading-[1.05] tracking-tight text-slate-900 dark:text-white">7 minutes a day. <br/><span class="gradient-shift">10 dimensions.</span></h1>
+      <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-xl">Pick one project. Practice 7 minutes a day. Earn credits. Walk with a small circle. Decide later if you want more.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="pages/join.html" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">Pick a project <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="pages/projects.html" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="layout-grid" class="w-4 h-4"></i> Browse all 10</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3" data-rv="up">
+      <div class="glass rounded-2xl p-5 tilt"><div class="text-xs uppercase tracking-widest text-slate-500">Today</div><div class="font-display font-bold text-2xl mt-1 text-slate-900 dark:text-white">7 min</div><div class="text-xs text-slate-500 mt-1">Reasoning warm-up</div></div>
+      <div class="glass rounded-2xl p-5 tilt"><div class="text-xs uppercase tracking-widest text-slate-500">Streak</div><div class="font-display font-bold text-2xl mt-1 gt-honester">12 days</div><div class="text-xs text-slate-500 mt-1">No pressure</div></div>
+      <div class="glass rounded-2xl p-5 tilt"><div class="text-xs uppercase tracking-widest text-slate-500">CTC</div><div class="font-display font-bold text-2xl mt-1 gt-smarter">+34</div><div class="text-xs text-slate-500 mt-1">Earned this week</div></div>
+      <div class="glass rounded-2xl p-5 tilt"><div class="text-xs uppercase tracking-widest text-slate-500">Circle</div><div class="font-display font-bold text-2xl mt-1 gt-kinder">5 people</div><div class="text-xs text-slate-500 mt-1">Tuesday 7pm</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-slate-50 dark:bg-slate-900/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">Browse the 10 projects</h2>
+    <div id="p2" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('p2');
+    if (!grid || !window.B30Logos) return;
+    grid.innerHTML = window.B30Logos.PROJECTS.map(p => `
+      <a href="pages/project-${p.slug}.html" class="glass rounded-2xl p-5 tilt block">
+        <span data-b30-project="${p.slug}" data-size="56"></span>
+        <h3 class="mt-3 font-display font-bold text-lg text-slate-900 dark:text-white">${p.name}</h3>
+        <div class="text-xs text-slate-500 mt-1">${p.dim}</div>
+        <span class="chip chip-${p.slug} mt-3">${p.currency}</span>
+      </a>`).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="js/logos.js"></script>
+<script src="js/megamenu.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

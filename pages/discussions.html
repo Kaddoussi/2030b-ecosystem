@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discussions · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-10 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <span class="chip chip-honester"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> Discussions</span>
+    <h1 class="font-display font-bold text-4xl lg:text-5xl mt-4 tracking-tight text-slate-900 dark:text-white">Open forums per project.</h1>
+    <p class="mt-4 text-slate-500 max-w-2xl">No vanity metrics. Threads close after 30 days of silence so the air stays fresh.</p>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div id="forum-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('forum-list');
+    if (!host || !window.B30Logos) return;
+    host.innerHTML = window.B30Logos.PROJECTS.map(p => {
+      const threads = 12 + (p.slug.length * 3);
+      return `<a href="project-${p.slug}.html#community" class="glass rounded-2xl p-5 hover:-translate-y-1 transition flex items-center gap-4">
+        <span data-b30-project="${p.slug}" data-size="48"></span>
+        <div class="flex-1">
+          <div class="font-semibold text-slate-900 dark:text-white">${p.name}</div>
+          <div class="text-xs text-slate-500 mt-1">${threads} threads · gentle moderation</div>
+        </div>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+      </a>`;
+    }).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

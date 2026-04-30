@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative overflow-hidden">
+  <div class="absolute inset-0 aurora opacity-30"></div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-creater"><i data-lucide="log-in" class="w-3.5 h-3.5"></i> Join</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">Walk the first 5 minutes with us.</h1>
+    <p class="mt-4 text-lg text-slate-500 max-w-2xl">Pick a journey and a project. We'll send you one tiny next step within 48 hours. No spam, ever.</p>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <form data-join class="glass rounded-3xl p-6 sm:p-10 space-y-5 relative overflow-hidden">
+      <div class="absolute inset-0 mesh-bg opacity-20"></div>
+      <div class="relative grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Your name</label><input name="name" required class="mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Email</label><input name="email" type="email" required class="mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Journey</label>
+          <select name="journey" class="mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm">
+            <option value="reader">Reader</option>
+            <option value="learner" selected>Learner</option>
+            <option value="builder">Builder</option>
+            <option value="educator">Educator</option>
+            <option value="partner">Partner</option>
+            <option value="contributor">Contributor</option>
+          </select>
+        </div>
+        <div><label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Project of interest</label>
+          <select name="project_interest" id="project-pick" class="mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm">
+            <option value="any">Not sure yet — show me</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold uppercase tracking-widest text-slate-500">What draws you here? (optional)</label><textarea name="motivation" rows="3" class="mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm"></textarea></div>
+        <button type="submit" class="sm:col-span-2 btn-primary rounded-lg px-5 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">Begin the journey <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sel = document.getElementById('project-pick');
+    if (!sel || !window.B30Logos) return;
+    window.B30Logos.PROJECTS.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.slug;
+      opt.textContent = `${p.name} · ${p.dim}`;
+      sel.appendChild(opt);
+    });
+    // Honor URL params (?journey=…&project=…)
+    const params = new URLSearchParams(location.search);
+    if (params.get('journey')) document.querySelector('select[name=journey]').value = params.get('journey');
+    if (params.get('project')) sel.value = params.get('project');
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

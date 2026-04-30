@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 10 Projects · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-smarter"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> 10 Projects</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">All projects.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">Each project is an entry point to the same ecosystem. Pick the one that resonates.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div id="projects-list" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"></div>
+  </div>
+</section>
+
+<section class="py-16 bg-slate-50 dark:bg-slate-900/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">Compare side by side</h2>
+    <div class="mt-8 overflow-x-auto glass rounded-2xl">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50/60 dark:bg-white/5">
+          <tr class="text-left">
+            <th class="p-4">#</th>
+            <th class="p-4">Project</th>
+            <th class="p-4">Dimension</th>
+            <th class="p-4">Currency</th>
+            <th class="p-4">Verse</th>
+            <th class="p-4">SelfAI</th>
+            <th class="p-4">Status</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-table" class="divide-y divide-slate-200/60 dark:divide-white/5"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const list = document.getElementById('projects-list');
+    const tb = document.getElementById('cmp-table');
+    if (!window.B30Logos) return;
+    list.innerHTML = window.B30Logos.PROJECTS.map(p => `
+      <a href="project-${p.slug}.html" class="group glass rounded-2xl p-5 hover:-translate-y-1 transition relative overflow-hidden tilt">
+        <span class="absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-20 group-hover:opacity-40 transition" style="background:radial-gradient(circle, ${p.color}, transparent 70%)"></span>
+        <span data-b30-project="${p.slug}" data-size="64" class="block relative"></span>
+        <div class="text-xs uppercase tracking-widest text-slate-500 mt-4">${p.dim}</div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${p.name}</h3>
+        <p class="text-sm text-slate-500 mt-1">${p.verseEn}</p>
+        <div class="flex items-center justify-between mt-4 text-xs">
+          <span class="chip chip-${p.slug}">${p.currency}</span>
+          <span class="text-slate-500">${p.year}</span>
+        </div>
+      </a>`).join('');
+
+    tb.innerHTML = window.B30Logos.PROJECTS.map((p, i) => `
+      <tr class="hover:bg-slate-50/40 dark:hover:bg-white/5">
+        <td class="p-4 text-slate-500">${(i+1).toString().padStart(2,'0')}</td>
+        <td class="p-4"><a href="project-${p.slug}.html" class="flex items-center gap-3"><span data-b30-project="${p.slug}" data-size="32"></span><span class="font-semibold text-slate-900 dark:text-white">${p.name}</span></a></td>
+        <td class="p-4 text-slate-500">${p.dim}</td>
+        <td class="p-4"><span class="chip chip-${p.slug}">${p.currency}</span></td>
+        <td class="p-4 text-slate-500 italic">${p.verseEn}</td>
+        <td class="p-4 text-slate-500">SelfAI-${p.slug.charAt(0).toUpperCase()}</td>
+        <td class="p-4 text-slate-500">${p.status}</td>
+      </tr>`).join('');
+
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

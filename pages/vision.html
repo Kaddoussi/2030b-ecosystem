@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vision · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-16 relative overflow-hidden">
+  <div class="absolute inset-0 aurora opacity-30"></div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-honester"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Vision</span>
+    <h1 class="font-display font-bold text-5xl lg:text-7xl mt-4 tracking-tight text-slate-900 dark:text-white leading-[1.05]">
+      A complete human, <br/>
+      <span class="gradient-shift">tool by tool, year by year.</span>
+    </h1>
+    <p class="mt-6 text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
+      We don't believe the human being is broken. We believe the systems around them are.
+      The 2030B Ecosystem is a quiet, decade-long answer to that — ten projects offering ten kinds of tools,
+      so every dimension of the self has a way to grow.
+    </p>
+  </div>
+</section>
+
+<section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+  <article data-rv="up">
+    <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white">The diseases we address</h2>
+    <p class="mt-3 text-slate-600 dark:text-slate-300">Each project takes one civilizational disease seriously:</p>
+    <ul id="disease-list" class="mt-5 space-y-2"></ul>
+  </article>
+
+  <article data-rv="up">
+    <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white">The four-level progression</h2>
+    <p class="mt-3 text-slate-600 dark:text-slate-300">Inside every project you move through four levels of practice:</p>
+    <ol class="mt-5 grid sm:grid-cols-2 gap-3">
+      <li class="glass rounded-xl p-5"><div class="font-display font-bold text-2xl gt-smarter">L1</div><div class="font-semibold text-slate-900 dark:text-white mt-1">Awareness</div><div class="text-sm text-slate-500">See the dimension; recognize its shape in your life.</div></li>
+      <li class="glass rounded-xl p-5"><div class="font-display font-bold text-2xl gt-honester">L2</div><div class="font-semibold text-slate-900 dark:text-white mt-1">Practice</div><div class="text-sm text-slate-500">Daily exercises with the SelfAI module.</div></li>
+      <li class="glass rounded-xl p-5"><div class="font-display font-bold text-2xl gt-creater">L3</div><div class="font-semibold text-slate-900 dark:text-white mt-1">Mastery</div><div class="text-sm text-slate-500">Apply the dimension in real-world systems.</div></li>
+      <li class="glass rounded-xl p-5"><div class="font-display font-bold text-2xl gt-grateful">L4</div><div class="font-semibold text-slate-900 dark:text-white mt-1">Service</div><div class="text-sm text-slate-500">Help others walk the path, with mercy.</div></li>
+    </ol>
+  </article>
+
+  <article data-rv="up">
+    <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white">The unifying equation</h2>
+    <div class="mt-6 glass rounded-2xl p-8 text-center">
+      <p class="font-display text-2xl">Complete Human = <span class="gt-smarter">Smart</span> + <span class="gt-honester">Honest</span> + <span class="gt-healthier">Healthy</span> + <span class="gt-creater">Creative</span> + <span class="gt-kinder">Kind</span> + <span class="gt-braver">Brave</span> + <span class="gt-wiser">Wise</span> + <span class="gt-fairer">Fair</span> + <span class="gt-freer">Free</span> + <span class="gt-grateful">Grateful</span></p>
+    </div>
+  </article>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const list = document.getElementById('disease-list');
+    if (!list || !window.B30Logos) return;
+    const map = {
+      smarter: 'Knowledge neglect — minds that stop reasoning',
+      honester: 'Trust crisis — words that no longer mean what they say',
+      healthier: 'Physical neglect — bodies treated like accessories',
+      creater: 'Death of imagination — copy-paste lives',
+      kinder: 'Loneliness epidemic — spirits without contact',
+      braver: 'Quiet despair — wills without courage',
+      wiser: 'Information without wisdom — speed without depth',
+      fairer: 'Injustice fatigue — the powerful protected, the small ignored',
+      freer: 'Inner unfreedom — chains we mistake for identity',
+      grateful: 'Insatiability — eyes always on what is missing'
+    };
+    list.innerHTML = window.B30Logos.PROJECTS.map(p => `
+      <li class="glass rounded-xl p-4 flex items-start gap-4">
+        <span data-b30-project="${p.slug}" data-size="44" class="shrink-0"></span>
+        <div>
+          <div class="font-semibold text-slate-900 dark:text-white">${p.name}</div>
+          <div class="text-sm text-slate-500">${map[p.slug]}</div>
+        </div>
+      </li>`).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

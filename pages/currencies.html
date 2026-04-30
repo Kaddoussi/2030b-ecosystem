@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 10 Currencies · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="orb orb-4 w-[400px] h-[400px] -top-10 -right-20"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-creater"><i data-lucide="coins" class="w-3.5 h-3.5"></i> 10 Currencies</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">Credits that grow with practice.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">Each project mints its own credit. They are not investments — they are quiet receipts of practice, contribution and reciprocity.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div id="cur-cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<section class="py-16 bg-slate-50 dark:bg-slate-900/40">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">How credits work</h2>
+    <ul class="mt-6 space-y-3 text-slate-600 dark:text-slate-300">
+      <li class="glass rounded-xl p-5 flex items-start gap-3"><i data-lucide="play-circle" class="w-5 h-5 text-indigo-500 mt-0.5"></i><div><strong>Earn</strong> — by completing daily exercises, contributing to community, or helping others.</div></li>
+      <li class="glass rounded-xl p-5 flex items-start gap-3"><i data-lucide="repeat" class="w-5 h-5 text-cyan-500 mt-0.5"></i><div><strong>Spend</strong> — to unlock 1:1 mentor time, study circles, retreat seats, or print editions of books.</div></li>
+      <li class="glass rounded-xl p-5 flex items-start gap-3"><i data-lucide="heart" class="w-5 h-5 text-pink-500 mt-0.5"></i><div><strong>Gift</strong> — credits are made to be shared. Sponsoring another learner is encouraged.</div></li>
+      <li class="glass rounded-xl p-5 flex items-start gap-3"><i data-lucide="shield" class="w-5 h-5 text-emerald-500 mt-0.5"></i><div><strong>No speculation</strong> — credits are not exchangeable for fiat money or traded on markets.</div></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('cur-cards');
+    if (!grid || !window.B30Logos) return;
+    grid.innerHTML = window.B30Logos.CURRENCIES.map(c => `
+      <article id="${c.symbol.toLowerCase()}" class="glass rounded-2xl p-6 relative overflow-hidden tilt">
+        <span class="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-20" style="background:radial-gradient(circle, ${c.color}, transparent 70%)"></span>
+        <div class="flex items-center gap-4 relative">
+          <span data-b30-currency="${c.symbol}" data-size="72"></span>
+          <div>
+            <div class="font-display font-bold text-2xl text-slate-900 dark:text-white">${c.symbol}</div>
+            <div class="text-sm text-slate-500">${c.name}</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 relative">Linked to <a class="font-semibold link-underline" style="color:${c.color}" href="project-${c.project}.html">${c.projectName}</a>.</p>
+      </article>`).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

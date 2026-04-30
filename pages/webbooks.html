@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WebBooks Technology · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-16 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="orb orb-1 w-[400px] h-[400px] -top-10 -left-10"></div>
+  <div class="orb orb-3 w-[400px] h-[400px] bottom-0 right-0"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-honester"><i data-lucide="globe" class="w-3.5 h-3.5"></i> WebBooks</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">Books, but alive.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">A WebBook is a versioned, multilingual, accessible-by-default web edition of a book — citing its sources, evolving with the field, and inviting the reader in.</p>
+  </div>
+</section>
+
+<section id="what" class="py-16">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">What makes a WebBook different</h2>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger" data-rv="up">
+      <div class="glass rounded-2xl p-5"><i data-lucide="git-branch" class="w-6 h-6 text-indigo-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Versioned</h3><p class="text-sm text-slate-500 mt-1">Every edit is a release. Readers can pin the version they read.</p></div>
+      <div class="glass rounded-2xl p-5"><i data-lucide="languages" class="w-6 h-6 text-cyan-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Multilingual</h3><p class="text-sm text-slate-500 mt-1">First-class translation workflow with side-by-side review.</p></div>
+      <div class="glass rounded-2xl p-5"><i data-lucide="accessibility" class="w-6 h-6 text-emerald-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Accessible</h3><p class="text-sm text-slate-500 mt-1">Reader-mode, dyslexia font, screen-reader audit on every release.</p></div>
+      <div class="glass rounded-2xl p-5"><i data-lucide="quote" class="w-6 h-6 text-amber-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Citations</h3><p class="text-sm text-slate-500 mt-1">Every claim links to its source. Footnotes are first-class.</p></div>
+      <div class="glass rounded-2xl p-5"><i data-lucide="message-square" class="w-6 h-6 text-pink-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Marginalia</h3><p class="text-sm text-slate-500 mt-1">Readers leave kind, threaded notes that authors can fold back in.</p></div>
+      <div class="glass rounded-2xl p-5"><i data-lucide="lock" class="w-6 h-6 text-violet-500"></i><h3 class="font-semibold mt-3 text-slate-900 dark:text-white">Privacy</h3><p class="text-sm text-slate-500 mt-1">Reading is private. No tracking. No engagement metrics.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-6" data-tabs>
+    <aside class="lg:col-span-1">
+      <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">For…</p>
+      <div class="flex flex-col gap-2">
+        <button data-tab="authors" class="text-left glass rounded-xl p-4 is-active"><div class="font-semibold text-slate-900 dark:text-white">Authors</div><div class="text-xs text-slate-500">Write once, evolve forever.</div></button>
+        <button data-tab="readers" class="text-left glass rounded-xl p-4"><div class="font-semibold text-slate-900 dark:text-white">Readers</div><div class="text-xs text-slate-500">Read deeply, cite easily.</div></button>
+        <button data-tab="orgs"    class="text-left glass rounded-xl p-4"><div class="font-semibold text-slate-900 dark:text-white">Organizations</div><div class="text-xs text-slate-500">Knowledge bases that learn.</div></button>
+      </div>
+    </aside>
+    <div class="lg:col-span-2 glass rounded-2xl p-6">
+      <div data-tab-panel="authors">
+        <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white" id="authors">For authors</h3>
+        <p class="text-slate-500 mt-2">A clean writing pipeline (Markdown + figures + footnotes). Built-in translation queue, change-log, and a quiet community of careful readers.</p>
+        <ul class="mt-4 space-y-1 text-sm text-slate-500 list-disc pl-5">
+          <li>Markdown / MDX with footnotes and citations.</li>
+          <li>Versioned releases with semantic numbering.</li>
+          <li>Translation marketplace + reviewer pool.</li>
+          <li>Print-ready export.</li>
+        </ul>
+      </div>
+      <div data-tab-panel="readers" class="hidden">
+        <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white" id="readers">For readers</h3>
+        <p class="text-slate-500 mt-2">A peaceful, ad-free, privacy-respecting reader. Bookmark, annotate, share quotes, and follow updates only when you choose.</p>
+        <ul class="mt-4 space-y-1 text-sm text-slate-500 list-disc pl-5">
+          <li>Reader-first typography + dark/light/sepia.</li>
+          <li>Optional update notifications, off by default.</li>
+          <li>Citations export to BibTeX/RIS.</li>
+          <li>No analytics, no engagement metrics.</li>
+        </ul>
+      </div>
+      <div data-tab-panel="orgs" class="hidden">
+        <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white" id="orgs">For organizations</h3>
+        <p class="text-slate-500 mt-2">Internal knowledge bases that read like books, evolve like wikis, and cite like papers.</p>
+        <ul class="mt-4 space-y-1 text-sm text-slate-500 list-disc pl-5">
+          <li>Self-host or managed.</li>
+          <li>SSO + role-based publication.</li>
+          <li>Audit-friendly change history.</li>
+          <li>Translation workflow for global teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="py-16">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold text-3xl text-slate-900 dark:text-white">WebBooks roadmap</h2>
+    <ol class="mt-8 space-y-3">
+      <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl gt-smarter">2026</span><div><div class="font-semibold text-slate-900 dark:text-white">Reader 1.0</div><div class="text-sm text-slate-500">Stable reader with marginalia + privacy by default.</div></div></li>
+      <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl gt-honester">2027</span><div><div class="font-semibold text-slate-900 dark:text-white">Author Studio</div><div class="text-sm text-slate-500">Drafting, translation, peer-review.</div></div></li>
+      <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl gt-creater">2028</span><div><div class="font-semibold text-slate-900 dark:text-white">Org plan</div><div class="text-sm text-slate-500">Self-hostable for organizational knowledge bases.</div></div></li>
+      <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl gradient-shift">2030</span><div><div class="font-semibold text-slate-900 dark:text-white">Federation</div><div class="text-sm text-slate-500">Cross-WebBook citations and translation pools.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Library · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <span class="chip chip-wiser"><i data-lucide="library" class="w-3.5 h-3.5"></i> Library</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">Curated reading & viewing.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">Books, essays, talks, films and podcasts that nurture each of the 10 dimensions.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div id="lib-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<script>
+  const RESOURCES = {
+    smarter:   ['Thinking, Fast and Slow — Daniel Kahneman','How to Take Smart Notes — Sönke Ahrens','The Beginning of Infinity — David Deutsch'],
+    honester:  ['On Bullshit — Harry Frankfurt','Lying — Sam Harris','Daring Greatly — Brené Brown'],
+    healthier: ['Why We Sleep — Matthew Walker','Outlive — Peter Attia','Breath — James Nestor'],
+    creater:   ['Big Magic — Elizabeth Gilbert','Show Your Work — Austin Kleon','The Creative Act — Rick Rubin'],
+    kinder:    ['On Kindness — Phillips & Taylor','Lost Connections — Johann Hari','How to Stay Sane — Phillipa Perry'],
+    braver:    ['The War of Art — Steven Pressfield','Man\'s Search for Meaning — Viktor Frankl','Daring Greatly — Brené Brown'],
+    wiser:     ['Meditations — Marcus Aurelius','The Tao Te Ching — Lao Tzu','Letters from a Stoic — Seneca'],
+    fairer:    ['Just Mercy — Bryan Stevenson','The Spirit Level — Wilkinson & Pickett','Caste — Isabel Wilkerson'],
+    freer:     ['Man\'s Search for Meaning — Viktor Frankl','The Power of Now — Eckhart Tolle','When Things Fall Apart — Pema Chödrön'],
+    grateful:  ['Thanks! — Robert Emmons','Anam Cara — John O\'Donohue','The Hidden Life of Trees — Peter Wohlleben']
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('lib-grid');
+    if (!grid || !window.B30Logos) return;
+    grid.innerHTML = window.B30Logos.PROJECTS.map(p => {
+      const items = (RESOURCES[p.slug] || []).map(t => `<li class="text-sm text-slate-500">— ${t}</li>`).join('');
+      return `<article class="glass rounded-2xl p-6 tilt">
+        <div class="flex items-center gap-3"><span data-b30-project="${p.slug}" data-size="40"></span><h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${p.name}</h3></div>
+        <ul class="mt-4 space-y-2">${items}</ul>
+      </article>`;
+    }).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

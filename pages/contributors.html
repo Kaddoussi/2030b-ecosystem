@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contributors · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <span class="chip chip-grateful"><i data-lucide="medal" class="w-3.5 h-3.5"></i> Contributors</span>
+    <h1 class="font-display font-bold text-4xl lg:text-5xl mt-4 tracking-tight text-slate-900 dark:text-white">The people behind the work.</h1>
+    <p class="mt-4 text-slate-500 max-w-2xl">A non-exhaustive, ever-growing thank-you list. If you contributed and you're not here yet, write us — we'll fix it.</p>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- Placeholder grid - generated below -->
+      <div id="contributors-grid" class="contents"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const NAMES = [
+    'Maher · founder', 'A. Translator · Arabic', 'L. Designer · brand',
+    'M. Writer · WebBooks', 'S. Engineer · SelfAI-S', 'K. Mentor · Smarter',
+    'F. Editor · Honester', 'N. Illustrator · Kinder', 'R. Researcher · Wiser',
+    'O. Coordinator · cohorts', 'T. Translator · French', 'D. Engineer · WebBook reader',
+    'H. Educator · pilots', 'P. Designer · WebBook UI', 'C. Mentor · Builder',
+    'V. Editor · Vision', 'Z. Translator · Spanish', 'B. Engineer · API'
+  ];
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('contributors-grid');
+    if (!host) return;
+    host.innerHTML = NAMES.map((n, i) => {
+      const colors = ['#6366f1','#06b6d4','#10b981','#f59e0b','#ec4899','#8b5cf6','#0ea5e9','#14b8a6','#eab308'];
+      const c = colors[i % colors.length];
+      const initial = n.charAt(0);
+      return `<div class="glass rounded-2xl p-4 flex items-center gap-3">
+        <span class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-display font-bold" style="background:linear-gradient(135deg, ${c}, ${c}aa)">${initial}</span>
+        <div class="text-sm">
+          <div class="font-semibold text-slate-900 dark:text-white">${n.split('·')[0].trim()}</div>
+          <div class="text-xs text-slate-500">${n.split('·')[1] || ''}</div>
+        </div>
+      </div>`;
+    }).join('');
+  });
+</script>
+
+<section class="py-12">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <a href="journey-contributor.html" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">Become a contributor <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+  </div>
+</section>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>

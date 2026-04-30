@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Map · 2030B Ecosystem</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['"Space Grotesk"','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-prefix="../" class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased">
+<div data-shell></div>
+
+<section class="pt-32 pb-12 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <span class="chip chip-fairer"><i data-lucide="map" class="w-3.5 h-3.5"></i> Map</span>
+    <h1 class="font-display font-bold text-5xl lg:text-6xl mt-4 tracking-tight text-slate-900 dark:text-white">10 dimensions, one map.</h1>
+    <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">A radial view of the ecosystem. Click any project to enter.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="relative aspect-square max-w-[680px] mx-auto">
+      <div class="absolute inset-0 conic-spin rounded-full opacity-50"></div>
+      <div class="absolute inset-12 glass rounded-full flex items-center justify-center">
+        <span data-b30-logo="master" data-size="220" class="block breath"></span>
+      </div>
+      <div id="map-orbits" class="absolute inset-0"></div>
+    </div>
+
+    <div id="map-legend" class="mt-12 grid grid-cols-2 sm:grid-cols-5 gap-4"></div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const orbits = document.getElementById('map-orbits');
+    const legend = document.getElementById('map-legend');
+    if (!orbits || !window.B30Logos) return;
+    const r = 44;
+    orbits.innerHTML = window.B30Logos.PROJECTS.map((p, i) => {
+      const ang = (i / 10) * Math.PI * 2 - Math.PI/2;
+      const x = 50 + Math.cos(ang) * r;
+      const y = 50 + Math.sin(ang) * r;
+      return `<a href="project-${p.slug}.html" class="absolute -translate-x-1/2 -translate-y-1/2 hover:scale-110 transition" style="left:${x}%; top:${y}%;" title="${p.name}">
+        <span data-b30-project="${p.slug}" data-size="76" class="block tilt"></span>
+      </a>`;
+    }).join('');
+    legend.innerHTML = window.B30Logos.PROJECTS.map((p, i) => `
+      <a href="project-${p.slug}.html" class="glass rounded-xl p-3 flex items-center gap-3 hover:-translate-y-0.5 transition">
+        <span data-b30-project="${p.slug}" data-size="36"></span>
+        <div class="text-sm">
+          <div class="font-semibold text-slate-900 dark:text-white">${p.name}</div>
+          <div class="text-xs text-slate-500">${p.currency} · ${p.year}</div>
+        </div>
+      </a>`).join('');
+    window.B30Logos.renderAuto();
+  });
+</script>
+
+<div data-shell-foot></div>
+<script src="../js/logos.js"></script>
+<script src="../js/megamenu.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+</body>
+</html>
