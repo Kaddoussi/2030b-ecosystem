@@ -1,187 +1,192 @@
-/* 2030B Ecosystem — Full hierarchical mega-menu.
- * Hierarchy: Home, Start Here, Ecosystem, Projects, Books, Journeys,
- * WebBooks, Programs, Community, Resources, About Maher, Contact/Join.
- * Top-level keeps it scannable: Ecosystem, Projects, Books, Learn, About.
- * Each top item opens a wide panel with grouped links.
+/* 2030B Ecosystem — Full hierarchical mega-menu (i18n driven).
+ *
+ * Structure (5 top items) is defined here; every label/description comes
+ * from the active language bundle (common.<lang>.json -> mega.*).
+ * Drop a translated file in /i18n/common.<lang>.json and the menu speaks it.
  */
 (function () {
-  const NAV = {
-    ecosystem: {
-      title: 'Ecosystem',
+  // Structural definition only — text is resolved via B30I18n.t().
+  const NAV = [
+    {
+      key: 'ecosystem',
+      titleKey: 'mega.ecosystem.title',
+      promoTagKey: 'mega.ecosystem.promo_tag',
+      promoTitleKey: 'mega.ecosystem.promo_title',
+      promoBodyKey: 'mega.ecosystem.promo_body',
+      promoHref: 'pages/vision.html',
       groups: [
-        { heading: 'Start', items: [
-          { i: 'home',      t: 'Home',         d: 'Welcome to 2030B.',                         href: 'index.html' },
-          { i: 'flag',      t: 'Start Here',   d: 'Your 5-minute orientation.',                href: 'pages/start-here.html' },
-          { i: 'compass',   t: 'Overview',     d: 'The whole ecosystem at a glance.',          href: 'pages/ecosystem.html' }
+        { headingKey: 'mega.ecosystem.start', items: [
+          { i: 'home',    tKey: 'mega.ecosystem.items.home_t',    dKey: 'mega.ecosystem.items.home_d',    href: 'index.html' },
+          { i: 'flag',    tKey: 'mega.ecosystem.items.start_t',   dKey: 'mega.ecosystem.items.start_d',   href: 'pages/start-here.html' },
+          { i: 'compass', tKey: 'mega.ecosystem.items.overview_t',dKey: 'mega.ecosystem.items.overview_d',href: 'pages/ecosystem.html' }
         ]},
-        { heading: 'Foundations', items: [
-          { i: 'eye',       t: 'Vision',       d: 'A complete human by 2030.',                 href: 'pages/vision.html' },
-          { i: 'shield',    t: 'Principles',   d: '7 servant-not-repairer principles.',        href: 'pages/principles.html' },
-          { i: 'map',       t: 'Map',          d: '10 dimensions, 10 tokens, one map.',        href: 'pages/map.html' },
-          { i: 'route',     t: 'Roadmap',      d: '2025 → 2030 timeline.',                     href: 'pages/roadmap.html' }
+        { headingKey: 'mega.ecosystem.foundations', items: [
+          { i: 'eye',    tKey: 'mega.ecosystem.items.vision_t',    dKey: 'mega.ecosystem.items.vision_d',    href: 'pages/vision.html' },
+          { i: 'shield', tKey: 'mega.ecosystem.items.principles_t',dKey: 'mega.ecosystem.items.principles_d',href: 'pages/principles.html' },
+          { i: 'map',    tKey: 'mega.ecosystem.items.map_t',       dKey: 'mega.ecosystem.items.map_d',       href: 'pages/map.html' },
+          { i: 'route',  tKey: 'mega.ecosystem.items.roadmap_t',   dKey: 'mega.ecosystem.items.roadmap_d',   href: 'pages/roadmap.html' }
         ]}
-      ],
-      promo: {
-        tag: 'Equation',
-        title: 'Complete Human = ∑(10 dimensions)',
-        body: 'Smart + Honest + Healthy + Creative + Kind + Brave + Wise + Fair + Free + Grateful.',
-        href: 'pages/vision.html'
-      }
+      ]
     },
-
-    projects: {
-      title: 'Projects',
+    {
+      key: 'projects',
+      titleKey: 'mega.projects.title',
+      promoTagKey: 'mega.projects.promo_tag',
+      promoTitleKey: 'mega.projects.promo_title',
+      promoBodyKey: 'mega.projects.promo_body',
+      promoHref: 'pages/project-smarter.html',
       groups: [
-        { heading: 'Operational & building', items: [
-          { i: 'brain-circuit',  t: 'Be Smarter',   d: 'Mind · CTC · 2025',     href: 'pages/project-smarter.html' },
-          { i: 'heart',          t: 'Be Honester',  d: 'Conscience · TIC · 2026', href: 'pages/project-honester.html' },
-          { i: 'heart-pulse',    t: 'Be Healthier', d: 'Body · VTC · 2027',     href: 'pages/project-healthier.html' },
-          { i: 'lightbulb',      t: 'Be Creater',   d: 'Imagination · INC · 2028', href: 'pages/project-creater.html' },
-          { i: 'sparkles',       t: 'Be Kinder',    d: 'Spirit · SCC · 2029',   href: 'pages/project-kinder.html' }
+        { headingKey: 'mega.projects.building', items: [
+          { i: 'brain-circuit', projectSlug: 'smarter',   year: 2025, href: 'pages/project-smarter.html' },
+          { i: 'heart',         projectSlug: 'honester',  year: 2026, href: 'pages/project-honester.html' },
+          { i: 'heart-pulse',   projectSlug: 'healthier', year: 2027, href: 'pages/project-healthier.html' },
+          { i: 'lightbulb',     projectSlug: 'creater',   year: 2028, href: 'pages/project-creater.html' },
+          { i: 'sparkles',      projectSlug: 'kinder',    year: 2029, href: 'pages/project-kinder.html' }
         ]},
-        { heading: 'In design (10-project edition)', items: [
-          { i: 'mountain',       t: 'Be Braver',    d: 'Will · WPC',            href: 'pages/project-braver.html' },
-          { i: 'feather',        t: 'Be Wiser',     d: 'Wisdom · WDC',          href: 'pages/project-wiser.html' },
-          { i: 'scale',          t: 'Be Fairer',    d: 'Justice · JEC',         href: 'pages/project-fairer.html' },
-          { i: 'bird',           t: 'Be Freer',     d: 'Freedom · FLC',         href: 'pages/project-freer.html' },
-          { i: 'sun',            t: 'Be Grateful',  d: 'Gratitude · GRC',       href: 'pages/project-grateful.html' }
+        { headingKey: 'mega.projects.design', items: [
+          { i: 'mountain',      projectSlug: 'braver',   href: 'pages/project-braver.html' },
+          { i: 'feather',       projectSlug: 'wiser',    href: 'pages/project-wiser.html' },
+          { i: 'scale',         projectSlug: 'fairer',   href: 'pages/project-fairer.html' },
+          { i: 'bird',          projectSlug: 'freer',    href: 'pages/project-freer.html' },
+          { i: 'sun',           projectSlug: 'grateful', href: 'pages/project-grateful.html' }
         ]},
-        { heading: 'Index', items: [
-          { i: 'layout-grid',    t: 'All 10 projects', d: 'Grid view + comparison table.', href: 'pages/projects.html' },
-          { i: 'coins',          t: '10 Currencies',  d: 'CTC, TIC, VTC, INC, SCC, …',     href: 'pages/currencies.html' }
+        { headingKey: 'mega.projects.index', items: [
+          { i: 'layout-grid', tKey: 'mega.projects.items.all_t', dKey: 'mega.projects.items.all_d', href: 'pages/projects.html' },
+          { i: 'coins',       tKey: 'mega.projects.items.cur_t', dKey: 'mega.projects.items.cur_d', href: 'pages/currencies.html' }
         ]}
-      ],
-      promo: {
-        tag: 'Featured',
-        title: 'Be Smarter — operational',
-        body: 'CTC training credits. Daily reasoning exercises. SelfAI-S in production.',
-        href: 'pages/project-smarter.html'
-      }
+      ]
     },
-
-    books: {
-      title: 'Books',
+    {
+      key: 'books',
+      titleKey: 'mega.books.title',
+      promoTagKey: 'mega.books.promo_tag',
+      promoTitleKey: 'mega.books.promo_title',
+      promoBodyKey: 'mega.books.promo_body',
+      promoHref: 'pages/webbooks.html',
       groups: [
-        { heading: 'The 30 Books', items: [
-          { i: 'library',     t: 'All books',         d: 'Browse the full library.',     href: 'pages/books.html' },
-          { i: 'list',        t: 'By project',        d: 'Books for each of the 10.',    href: 'pages/books.html#by-project' },
-          { i: 'route',       t: 'By journey',        d: 'Reader / Builder / Educator.', href: 'pages/books.html#by-journey' },
-          { i: 'book-open',   t: 'Sample chapter',    d: 'Read the opener of Book 1.',   href: 'pages/book.html' }
+        { headingKey: 'mega.books.all', items: [
+          { i: 'library',   tKey: 'mega.books.items.all_t',        dKey: 'mega.books.items.all_d',        href: 'pages/books.html' },
+          { i: 'list',      tKey: 'mega.books.items.by_proj_t',    dKey: 'mega.books.items.by_proj_d',    href: 'pages/books.html#by-project' },
+          { i: 'route',     tKey: 'mega.books.items.by_journey_t', dKey: 'mega.books.items.by_journey_d', href: 'pages/books.html#by-journey' },
+          { i: 'book-open', tKey: 'mega.books.items.sample_t',     dKey: 'mega.books.items.sample_d',     href: 'pages/book.html' }
         ]},
-        { heading: 'WebBooks', items: [
-          { i: 'globe',       t: 'WebBooks home',     d: 'Living, evolving books.',      href: 'pages/webbooks.html' },
-          { i: 'feather',     t: 'For authors',       d: 'Write once, update forever.',  href: 'pages/webbooks.html#authors' },
-          { i: 'book-marked', t: 'For readers',       d: 'A new way to read deeply.',    href: 'pages/webbooks.html#readers' },
-          { i: 'building',    t: 'For organizations', d: 'Knowledge bases that learn.',  href: 'pages/webbooks.html#orgs' }
+        { headingKey: 'mega.books.webbooks', items: [
+          { i: 'globe',       tKey: 'mega.books.items.wb_home_t', dKey: 'mega.books.items.wb_home_d', href: 'pages/webbooks.html' },
+          { i: 'feather',     tKey: 'mega.books.items.wb_auth_t', dKey: 'mega.books.items.wb_auth_d', href: 'pages/webbooks.html#authors' },
+          { i: 'book-marked', tKey: 'mega.books.items.wb_read_t', dKey: 'mega.books.items.wb_read_d', href: 'pages/webbooks.html#readers' },
+          { i: 'building',    tKey: 'mega.books.items.wb_org_t',  dKey: 'mega.books.items.wb_org_d',  href: 'pages/webbooks.html#orgs' }
         ]}
-      ],
-      promo: {
-        tag: 'Living',
-        title: 'WebBooks technology',
-        body: 'Books as software. Versioned, cited, multilingual, accessible by design.',
-        href: 'pages/webbooks.html'
-      }
+      ]
     },
-
-    learn: {
-      title: 'Learn',
+    {
+      key: 'learn',
+      titleKey: 'mega.learn.title',
+      promoTagKey: 'mega.learn.promo_tag',
+      promoTitleKey: 'mega.learn.promo_title',
+      promoBodyKey: 'mega.learn.promo_body',
+      promoHref: 'pages/program-learning.html',
       groups: [
-        { heading: 'Journeys', items: [
-          { i: 'book-open',   t: 'Reader',       d: 'For curious minds.',                href: 'pages/journey-reader.html' },
-          { i: 'graduation-cap', t: 'Learner',   d: 'Daily exercises + SelfAI.',          href: 'pages/journey-learner.html' },
-          { i: 'hammer',      t: 'Builder',      d: 'Build a project module.',           href: 'pages/journey-builder.html' },
-          { i: 'school',      t: 'Educator',     d: 'Teach with the curriculum.',        href: 'pages/journey-educator.html' },
-          { i: 'handshake',   t: 'Partner',      d: 'Bring 2030B to your org.',          href: 'pages/journey-partner.html' },
-          { i: 'users',       t: 'Contributor',  d: 'Translate, code, mentor.',          href: 'pages/journey-contributor.html' }
+        { headingKey: 'mega.learn.journeys', items: [
+          { i: 'book-open',     tKey: 'mega.learn.items.j_reader_t',     dKey: 'mega.learn.items.j_reader_d',     href: 'pages/journey-reader.html' },
+          { i: 'graduation-cap',tKey: 'mega.learn.items.j_learner_t',    dKey: 'mega.learn.items.j_learner_d',    href: 'pages/journey-learner.html' },
+          { i: 'hammer',        tKey: 'mega.learn.items.j_builder_t',    dKey: 'mega.learn.items.j_builder_d',    href: 'pages/journey-builder.html' },
+          { i: 'school',        tKey: 'mega.learn.items.j_educator_t',   dKey: 'mega.learn.items.j_educator_d',   href: 'pages/journey-educator.html' },
+          { i: 'handshake',     tKey: 'mega.learn.items.j_partner_t',    dKey: 'mega.learn.items.j_partner_d',    href: 'pages/journey-partner.html' },
+          { i: 'users',         tKey: 'mega.learn.items.j_contributor_t',dKey: 'mega.learn.items.j_contributor_d',href: 'pages/journey-contributor.html' }
         ]},
-        { heading: 'Programs', items: [
-          { i: 'rocket',      t: 'Learning',     d: '12-week guided journey.',           href: 'pages/program-learning.html' },
-          { i: 'wrench',      t: 'Builder',      d: 'Ship a module in 90 days.',         href: 'pages/program-builder.html' },
-          { i: 'school',      t: 'Educator',     d: 'Cohort-based teacher track.',       href: 'pages/program-educator.html' },
-          { i: 'handshake',   t: 'Partner',      d: 'Pilot with your team.',             href: 'pages/program-partner.html' }
+        { headingKey: 'mega.learn.programs', items: [
+          { i: 'rocket',    tKey: 'mega.learn.items.p_learning_t', dKey: 'mega.learn.items.p_learning_d', href: 'pages/program-learning.html' },
+          { i: 'wrench',    tKey: 'mega.learn.items.p_builder_t',  dKey: 'mega.learn.items.p_builder_d',  href: 'pages/program-builder.html' },
+          { i: 'school',    tKey: 'mega.learn.items.p_educator_t', dKey: 'mega.learn.items.p_educator_d', href: 'pages/program-educator.html' },
+          { i: 'handshake', tKey: 'mega.learn.items.p_partner_t',  dKey: 'mega.learn.items.p_partner_d',  href: 'pages/program-partner.html' }
         ]},
-        { heading: 'Library & tools', items: [
-          { i: 'library',     t: 'Library',      d: 'Curated reading & viewing.',        href: 'pages/library.html' },
-          { i: 'spell-check', t: 'Glossary',     d: 'Key terms, defined plainly.',       href: 'pages/glossary.html' },
-          { i: 'help-circle', t: 'FAQs',         d: 'What everyone asks first.',         href: 'pages/faqs.html' },
-          { i: 'rss',         t: 'News',         d: 'Field notes & releases.',           href: 'pages/news.html' }
+        { headingKey: 'mega.learn.library_tools', items: [
+          { i: 'library',     tKey: 'mega.learn.items.library_t',  dKey: 'mega.learn.items.library_d',  href: 'pages/library.html' },
+          { i: 'spell-check', tKey: 'mega.learn.items.glossary_t', dKey: 'mega.learn.items.glossary_d', href: 'pages/glossary.html' },
+          { i: 'help-circle', tKey: 'mega.learn.items.faqs_t',     dKey: 'mega.learn.items.faqs_d',     href: 'pages/faqs.html' },
+          { i: 'rss',         tKey: 'mega.learn.items.news_t',     dKey: 'mega.learn.items.news_d',     href: 'pages/news.html' }
         ]}
-      ],
-      promo: {
-        tag: 'Cohort',
-        title: 'Spring Learning cohort',
-        body: '12 weeks · 5 dimensions · 1 small group · 0 noise.',
-        href: 'pages/program-learning.html'
-      }
+      ]
     },
-
-    community: {
-      title: 'Community',
+    {
+      key: 'community',
+      titleKey: 'mega.community.title',
+      promoTagKey: 'mega.community.promo_tag',
+      promoTitleKey: 'mega.community.promo_title',
+      promoBodyKey: 'mega.community.promo_body',
+      promoHref: 'pages/principles.html',
       groups: [
-        { heading: 'People', items: [
-          { i: 'users',       t: 'Community home', d: 'Who is building this with us.',   href: 'pages/community.html' },
-          { i: 'message-square', t: 'Discussions', d: 'Open forums per project.',        href: 'pages/discussions.html' },
-          { i: 'calendar',    t: 'Events',         d: 'Cohorts, talks, retreats.',       href: 'pages/events.html' },
-          { i: 'medal',       t: 'Contributors',   d: 'Honour the people who help.',     href: 'pages/contributors.html' }
+        { headingKey: 'mega.community.people', items: [
+          { i: 'users',         tKey: 'mega.community.items.home_t',   dKey: 'mega.community.items.home_d',   href: 'pages/community.html' },
+          { i: 'message-square',tKey: 'mega.community.items.disc_t',   dKey: 'mega.community.items.disc_d',   href: 'pages/discussions.html' },
+          { i: 'calendar',      tKey: 'mega.community.items.evt_t',    dKey: 'mega.community.items.evt_d',    href: 'pages/events.html' },
+          { i: 'medal',         tKey: 'mega.community.items.contrib_t',dKey: 'mega.community.items.contrib_d',href: 'pages/contributors.html' }
         ]},
-        { heading: 'About & contact', items: [
-          { i: 'user',        t: 'About Maher',  d: 'Author · founder · developer.',     href: 'pages/about-maher.html' },
-          { i: 'mail',        t: 'Contact',      d: 'Reach the right person fast.',      href: 'pages/contact.html' },
-          { i: 'log-in',      t: 'Join',         d: 'Pick the journey that fits you.',   href: 'pages/join.html' },
-          { i: 'send',        t: 'Newsletter',   d: 'Monthly. No noise.',                href: 'pages/contact.html#newsletter' }
+        { headingKey: 'mega.community.about', items: [
+          { i: 'user',  tKey: 'mega.community.items.maher_t',  dKey: 'mega.community.items.maher_d',  href: 'pages/about-maher.html' },
+          { i: 'mail',  tKey: 'mega.community.items.contact_t',dKey: 'mega.community.items.contact_d',href: 'pages/contact.html' },
+          { i: 'log-in',tKey: 'mega.community.items.join_t',   dKey: 'mega.community.items.join_d',   href: 'pages/join.html' },
+          { i: 'send',  tKey: 'mega.community.items.news_t',   dKey: 'mega.community.items.news_d',   href: 'pages/contact.html#newsletter' }
         ]},
-        { heading: 'Build & ship', items: [
-          { i: 'sparkles',    t: 'Heroes library',  d: '12 animated hero variants.',     href: 'pages/heros.html' },
-          { i: 'layout-grid', t: 'Sections library',d: '28 ready sections.',             href: 'pages/sections.html' },
-          { i: 'book-open',   t: 'Documentation',   d: 'Reuse the kit for new sites.',   href: 'pages/documentations.html' },
-          { i: 'layout',      t: 'Blocks library',  d: 'Every block in one page.',       href: 'pages/blocks.html' }
+        { headingKey: 'mega.community.build', items: [
+          { i: 'sparkles',    tKey: 'mega.community.items.heros_t',  dKey: 'mega.community.items.heros_d',  href: 'pages/heros.html' },
+          { i: 'layout-grid', tKey: 'mega.community.items.sect_t',   dKey: 'mega.community.items.sect_d',   href: 'pages/sections.html' },
+          { i: 'book-open',   tKey: 'mega.community.items.docs_t',   dKey: 'mega.community.items.docs_d',   href: 'pages/documentations.html' },
+          { i: 'layout',      tKey: 'mega.community.items.blocks_t', dKey: 'mega.community.items.blocks_d', href: 'pages/blocks.html' }
         ]}
-      ],
-      promo: {
-        tag: 'Open',
-        title: 'Servants, not repairers',
-        body: 'We build tools. Humans choose to use them, change them, or ignore them.',
-        href: 'pages/principles.html'
-      }
+      ]
     }
-  };
+  ];
+
+  function T() { return (window.B30I18n && window.B30I18n.t) || ((k) => k); }
+
+  function projectItemText(it) {
+    const t = T();
+    if (it.projectSlug) {
+      const name = t(`projects.${it.projectSlug}.name`);
+      const dim  = t(`projects.${it.projectSlug}.dim`);
+      const cur  = (window.B30Logos && window.B30Logos.PROJECTS.find(p => p.slug === it.projectSlug)?.currency) || '';
+      const year = it.year ? ` · ${it.year}` : '';
+      return { title: name, desc: `${dim} · ${cur}${year}` };
+    }
+    return { title: t(it.tKey), desc: t(it.dKey) };
+  }
 
   function buildItem(it, prefix) {
+    const { title, desc } = projectItemText(it);
     return `
       <a href="${prefix}${it.href}" class="group flex items-start gap-3 p-3 rounded-xl hover:bg-indigo-500/5 transition">
         <span class="mt-0.5 w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0 group-hover:bg-indigo-500 group-hover:text-white transition">
           <i data-lucide="${it.i}" class="w-4 h-4"></i>
         </span>
         <span>
-          <span class="block text-sm font-semibold text-slate-900 dark:text-white">${it.t}</span>
-          <span class="block text-xs text-slate-500 mt-0.5">${it.d}</span>
+          <span class="block text-sm font-semibold text-slate-900 dark:text-white">${title}</span>
+          <span class="block text-xs text-slate-500 mt-0.5">${desc}</span>
         </span>
       </a>`;
   }
 
-  function buildPanel(key, def, prefix) {
+  function buildPanel(def, prefix) {
+    const t = T();
     const cols = def.groups.map(g => `
       <div>
-        <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold mb-2 px-3">${g.heading}</p>
+        <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold mb-2 px-3">${t(g.headingKey)}</p>
         <div class="space-y-1">${g.items.map(it => buildItem(it, prefix)).join('')}</div>
       </div>`).join('');
 
-    const promo = def.promo ? `
-      <a href="${prefix}${def.promo.href}" class="rounded-2xl p-5 bg-gradient-to-br from-indigo-600 via-cyan-500 to-pink-500 text-white block hover:brightness-110 transition relative overflow-hidden">
+    const promo = def.promoHref ? `
+      <a href="${prefix}${def.promoHref}" class="rounded-2xl p-5 bg-gradient-to-br from-indigo-600 via-cyan-500 to-pink-500 text-white block hover:brightness-110 transition relative overflow-hidden">
         <div class="absolute inset-0 grid-bg opacity-30"></div>
         <div class="relative">
-          <span class="inline-block text-[11px] uppercase tracking-widest bg-white/20 rounded-full px-2 py-0.5">${def.promo.tag}</span>
-          <h4 class="font-display font-bold text-lg mt-3">${def.promo.title}</h4>
-          <p class="text-sm text-white/85 mt-1.5">${def.promo.body}</p>
-          <span class="text-sm font-semibold mt-3 inline-flex items-center gap-1">Read more <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+          <span class="inline-block text-[11px] uppercase tracking-widest bg-white/20 rounded-full px-2 py-0.5">${t(def.promoTagKey)}</span>
+          <h4 class="font-display font-bold text-lg mt-3">${t(def.promoTitleKey)}</h4>
+          <p class="text-sm text-white/85 mt-1.5">${t(def.promoBodyKey)}</p>
+          <span class="text-sm font-semibold mt-3 inline-flex items-center gap-1">${t('common.read_more')} <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
         </div>
       </a>` : '';
 
-    // pt-3 inside (instead of mt-3 outside) creates a transparent "bridge"
-    // between the trigger and the visible card so the cursor never leaves
-    // the hover area.
     return `
-      <div data-mega-panel="${key}" class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[min(1040px,calc(100vw-2rem))] z-50">
+      <div data-mega-panel="${def.key}" class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[min(1040px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] z-50">
         <div class="glass rounded-2xl p-5 shadow-2xl shadow-indigo-500/10 border border-slate-200/60 dark:border-white/10 mega-panel-enter">
           <div class="grid lg:grid-cols-[1.6fr_1fr] gap-5">
             <div class="grid sm:grid-cols-${ Math.min(def.groups.length, 3) } gap-4">${cols}</div>
@@ -192,25 +197,28 @@
   }
 
   function buildTriggers(prefix) {
-    return Object.entries(NAV).map(([key, def]) => `
-      <li class="relative" data-mega-trigger="${key}">
+    const t = T();
+    return NAV.map(def => `
+      <li class="static" data-mega-trigger="${def.key}">
         <button class="link-underline flex items-center gap-1 py-2">
-          ${def.title} <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          ${t(def.titleKey)} <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
         </button>
-        ${buildPanel(key, def, prefix)}
+        ${buildPanel(def, prefix)}
       </li>`).join('');
   }
 
   function buildMobile(prefix) {
-    return Object.entries(NAV).map(([key, def]) => `
+    const t = T();
+    return NAV.map(def => `
       <details class="border-b border-slate-200/60 dark:border-white/5 py-2">
         <summary class="font-semibold py-2 cursor-pointer flex items-center justify-between">
-          ${def.title} <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          ${t(def.titleKey)} <i data-lucide="chevron-down" class="w-4 h-4"></i>
         </summary>
         <div class="pl-2 pb-2 space-y-1">
-          ${def.groups.flatMap(g => g.items).map(it =>
-            `<a href="${prefix}${it.href}" class="block py-1.5 text-sm text-slate-600 dark:text-slate-400">${it.t}</a>`
-          ).join('')}
+          ${def.groups.flatMap(g => g.items).map(it => {
+            const { title } = projectItemText(it);
+            return `<a href="${prefix}${it.href}" class="block py-1.5 text-sm text-slate-600 dark:text-slate-400">${title}</a>`;
+          }).join('')}
         </div>
       </details>`).join('');
   }
@@ -219,7 +227,6 @@
     const host = document.querySelector('[data-mega-host]');
     const mhost = document.querySelector('[data-mega-mobile]');
     if (!host) return false;
-    if (host.dataset.megaBuilt === '1') return true; // already built
     const prefix = host.dataset.prefix || '';
     host.innerHTML = buildTriggers(prefix);
     if (mhost) mhost.innerHTML = buildMobile(prefix);
@@ -290,8 +297,11 @@
     return true;
   }
 
-  // Try multiple times: shell may inject [data-mega-host] async
-  function tryBuild(retry) {
+  // Build once i18n + shell are both ready
+  async function tryBuild(retry) {
+    if (window.B30I18n) {
+      try { await window.B30I18n.ready; } catch {}
+    }
     if (buildMegaMenu()) return;
     if (retry > 0) setTimeout(() => tryBuild(retry - 1), 80);
   }
@@ -301,8 +311,12 @@
   } else {
     tryBuild(20);
   }
-  // Also listen for shell-rendered event
   document.addEventListener('shell:rendered', () => tryBuild(5));
+  // Rebuild whenever language changes
+  if (window.B30I18n) window.B30I18n.onChange(() => buildMegaMenu());
+  else document.addEventListener('DOMContentLoaded', () => {
+    if (window.B30I18n) window.B30I18n.onChange(() => buildMegaMenu());
+  });
 
   window.B30Mega = { build: buildMegaMenu };
 })();

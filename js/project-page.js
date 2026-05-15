@@ -1,144 +1,209 @@
 /* 2030B Ecosystem — Renders a complete project page from <body data-project="slug">.
+ *
  * The HTML page is just a thin shell. This script paints all sections.
+ *
+ * 100% i18n-driven:
+ *   - All copy comes from B30I18n.t('projects_content.<slug>.*')
+ *     and B30I18n.t('project_ui.labels.*').
+ *   - Adding a new language only requires translating the JSON files
+ *     in i18n/  (project.<lang>.json + common.<lang>.json).
+ *
+ * Each "Books" card now ships with:
+ *   - Tier badge + title + description
+ *   - Animated "shine" hover overlay
+ *   - Price chip ("{price} USDT")
+ *   - CTA button -> pages/webbook-<slug>.html
+ *
+ * The WebBook section CTA also points at the per-project reader:
+ *   pages/webbook-<slug>.html
+ *
+ * After every render we trigger window.B30Reveal.observe(root) so the
+ * freshly-injected [data-rv] elements get picked up by the IntersectionObserver
+ * (otherwise they would stay invisible — the same "hidden content trap"
+ * that the Phase 3 safety net guards against).
  */
 (function () {
-  // Per-project narrative content (kept here so each project page stays minimal)
-  const CONTENT = {
-    smarter: {
-      tagline: 'Train the mind. Reason like a craftsman.',
-      summary: 'Be Smarter is the operational arm of the ecosystem: a daily training ground for human reasoning. Books, exercises, SelfAI-S and CTC credits walk you from awareness of your thought patterns to the mastery of careful argument.',
-      disease: 'Knowledge neglect. Minds that stop reasoning.',
-      tools: ['Daily reasoning prompts', 'CTC credit ledger', 'SelfAI-S coach', 'Thinking-tools toolbox', 'Cohort study circles'],
-      books: [
-        { n: 'Book 01', t: 'The Reasoning Mind', d: 'Why your mind needs training, and how to start.' },
-        { n: 'Book 02', t: 'Tools of Thought',   d: 'The 30 mental moves great thinkers reuse.' },
-        { n: 'Book 03', t: 'Thinking in Public', d: 'Reasoning shared, sharpened and survived.' }
-      ],
-      community: 'Open weekly circles. Share a chain of reasoning, get gentle critique, leave with a sharper mind.'
-    },
-    honester: {
-      tagline: 'Train the conscience. Mean what you say.',
-      summary: 'Be Honester is about restoring trust — first inside the self, then between people. TIC tokens reward consistent integrity, and SelfAI-H walks you through truth-tests of daily life.',
-      disease: 'Trust crisis. Words that no longer mean what they say.',
-      tools: ['Daily integrity check-in', 'TIC trust ledger', 'SelfAI-H mirror', 'Conflict-honesty templates', 'Promise tracker'],
-      books: [
-        { n: 'Book 04', t: 'The Inner Witness', d: 'Listening to the quiet voice that knows.' },
-        { n: 'Book 05', t: 'Promises We Keep', d: 'A small economy of trust, kept by hand.' },
-        { n: 'Book 06', t: 'Honest Conflict',  d: 'How to fight without lying, and stay friends.' }
-      ],
-      community: 'Honesty circles where the cost of truth is shared and the practice is gentle.'
-    },
-    healthier: {
-      tagline: 'Train the body. Honor the vessel.',
-      summary: 'Be Healthier reclaims the body as a partner in living, not a thing to be optimized. VTC credits track quiet daily care; SelfAI-V personalizes practice to your real life.',
-      disease: 'Physical neglect. Bodies treated like accessories.',
-      tools: ['Daily body check-in', 'VTC vitality ledger', 'SelfAI-V coach', 'Sleep / move / eat journal', 'Recovery protocols'],
-      books: [
-        { n: 'Book 07', t: 'Bodies Are Not Machines', d: 'The end of optimization, the start of partnership.' },
-        { n: 'Book 08', t: 'A Smaller Day', d: 'Small daily practices that compound across decades.' },
-        { n: 'Book 09', t: 'Resting Well', d: 'The forgotten skill of restoration.' }
-      ],
-      community: 'Movement-friendly community spaces, asynchronous and non-judgmental.'
-    },
-    creater: {
-      tagline: 'Train the imagination. Make new things kindly.',
-      summary: 'Be Creater wakes up the dormant gift of imagination — without making it a performance. INC credits reward making, sharing, and helping others make.',
-      disease: 'Death of imagination. Copy-paste lives.',
-      tools: ['Daily imagination prompts', 'INC innovation ledger', 'SelfAI-C muse', 'Project-in-public templates', 'Critique without cruelty kit'],
-      books: [
-        { n: 'Book 10', t: 'The Idle Imagination', d: 'Why daydreaming is a discipline, not a distraction.' },
-        { n: 'Book 11', t: 'Make a Tiny Thing',    d: 'A 30-day path from blank page to shipped piece.' },
-        { n: 'Book 12', t: 'Critique Without Cruelty', d: 'How to give and receive feedback that grows people.' }
-      ],
-      community: 'Make-and-share circles, not show-and-tell. Process is honored, not just the polish.'
-    },
-    kinder: {
-      tagline: 'Train the spirit. Love is a practice.',
-      summary: 'Be Kinder treats compassion as a craft. SCC credits flow when you accompany someone in difficulty. SelfAI-K helps you notice the moments where kindness is possible.',
-      disease: 'Loneliness epidemic. Spirits without contact.',
-      tools: ['Daily kindness prompt', 'SCC compassion ledger', 'SelfAI-K listener', 'Witnessing protocols', 'Boundaries with mercy'],
-      books: [
-        { n: 'Book 13', t: 'Kindness Is a Skill', d: 'Why love must be practiced, not assumed.' },
-        { n: 'Book 14', t: 'How to Sit With Someone', d: 'The lost art of being present.' },
-        { n: 'Book 15', t: 'Mercy Without Burnout', d: 'Loving people without losing yourself.' }
-      ],
-      community: 'Quiet listening circles, hospice-light practice groups, kind-language clinics.'
-    },
-    braver: {
-      tagline: 'Train the will. Move when it is hard.',
-      summary: 'Be Braver is a long-term practice of doing the right thing while afraid. WPC credits track tiny acts of courage. SelfAI-Br helps you scale fear down to a doable size.',
-      disease: 'Quiet despair. Wills without courage.',
-      tools: ['Daily fear inventory', 'WPC courage ledger', 'SelfAI-Br coach', 'Tiny-courage protocols', 'Recovery-after-failure kit'],
-      books: [
-        { n: 'Book 16', t: 'The Smallest Brave Thing', d: 'Why courage is built one tiny step at a time.' },
-        { n: 'Book 17', t: 'After Failure',           d: 'The 7-day return to action.' },
-        { n: 'Book 18', t: 'Brave Together',           d: 'How groups carry courage when individuals run dry.' }
-      ],
-      community: 'Pact partners, fear-naming circles, bravery sponsors.'
-    },
-    wiser: {
-      tagline: 'Train the wisdom. See further than information.',
-      summary: 'Be Wiser is the slow companion of the fast Smarter. WDC credits reward depth, patience, and the integration of knowledge into life. SelfAI-W invites pause.',
-      disease: 'Information without wisdom. Speed without depth.',
-      tools: ['Weekly reflection prompt', 'WDC wisdom ledger', 'SelfAI-W elder voice', 'Long-arc journaling', 'Wisdom interviews'],
-      books: [
-        { n: 'Book 19', t: 'The Slow Knower',  d: 'How wisdom grows under conditions of patience.' },
-        { n: 'Book 20', t: 'Asking Better Questions', d: 'The questions that change everything.' },
-        { n: 'Book 21', t: 'Wisdom in Public', d: 'How to lead with depth in a fast world.' }
-      ],
-      community: 'Elder–learner pairings, slow-reading circles, wisdom interviews archive.'
-    },
-    fairer: {
-      tagline: 'Train the sense of justice. Stand the smallest up.',
-      summary: 'Be Fairer is justice as daily practice — at home, at work, in the public square. JEC credits reward standing for those without leverage.',
-      disease: 'Injustice fatigue. The powerful protected, the small ignored.',
-      tools: ['Daily fairness audit', 'JEC justice ledger', 'SelfAI-F advocate', 'Power-mapping templates', 'Repair protocols'],
-      books: [
-        { n: 'Book 22', t: 'A Smaller Justice',  d: 'Justice in the room you are in, today.' },
-        { n: 'Book 23', t: 'Repair Before Reform', d: 'Why repair must precede reform.' },
-        { n: 'Book 24', t: 'Power, Honestly',     d: 'Naming power without weaponizing it.' }
-      ],
-      community: 'Power-mapping clinics, mediator pools, repair circles.'
-    },
-    freer: {
-      tagline: 'Train the inner freedom. Choose, don\'t react.',
-      summary: 'Be Freer untangles the chains we mistake for identity. FLC credits track moments of conscious choice. SelfAI-Fr gently reveals automatic patterns.',
-      disease: 'Inner unfreedom. Chains we mistake for identity.',
-      tools: ['Pattern noticing prompt', 'FLC freedom ledger', 'SelfAI-Fr observer', 'Trigger-to-choice maps', 'Unbinding rituals'],
-      books: [
-        { n: 'Book 25', t: 'The Quiet Cage',  d: 'How freedom is lost without anyone locking the door.' },
-        { n: 'Book 26', t: 'From Reaction to Choice', d: 'Practical steps for the in-between moment.' },
-        { n: 'Book 27', t: 'Free People, Free Systems', d: 'Inner freedom and outer institutions.' }
-      ],
-      community: 'Pattern-naming groups, choice-coaches, unbinding retreats.'
-    },
-    grateful: {
-      tagline: 'Train gratitude. Notice what is already given.',
-      summary: 'Be Grateful trains the eye to see what is already present. GRC credits track the practice. SelfAI-G whispers reminders of the daily abundance most of us walk past.',
-      disease: 'Insatiability. Eyes always on what is missing.',
-      tools: ['Daily gratitude prompt', 'GRC gratitude ledger', 'SelfAI-G witness', 'Letter-of-thanks templates', 'Sufficiency journal'],
-      books: [
-        { n: 'Book 28', t: 'Already Given', d: 'A theology of attention.' },
-        { n: 'Book 29', t: 'Letters of Thanks', d: 'A practice that changes both writer and receiver.' },
-        { n: 'Book 30', t: 'Enough', d: 'How sufficiency becomes a public good.' }
-      ],
-      community: 'Letter-writing circles, daily-thanks pods, sufficiency salons.'
+  'use strict';
+
+  // -------------------------------------------------------------------------
+  // Utilities
+  // -------------------------------------------------------------------------
+
+  /** Safe i18n getter — returns the key path itself when i18n is unavailable
+   *  so the page still has *something* to show before the bundles load. */
+  function t(key, vars) {
+    if (window.B30I18n && typeof window.B30I18n.t === 'function') {
+      const v = window.B30I18n.t(key, vars);
+      // B30I18n returns the key when missing; that's fine as a last resort.
+      if (typeof v === 'string') return v;
+      return v;
     }
-  };
+    return key;
+  }
+
+  /** Resolve an array of strings/objects under a key. */
+  function tArr(key) {
+    if (window.B30I18n && typeof window.B30I18n.t === 'function') {
+      const v = window.B30I18n.t(key);
+      if (Array.isArray(v)) return v;
+    }
+    return [];
+  }
+
+  /** Number formatting (uses Intl on the active lang). */
+  function num(n) {
+    if (window.B30I18n && typeof window.B30I18n.formatNumber === 'function') {
+      return window.B30I18n.formatNumber(n);
+    }
+    return String(n);
+  }
+
+  /** Escape HTML for safe injection of user-translated strings. */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // -------------------------------------------------------------------------
+  // Render
+  // -------------------------------------------------------------------------
 
   function render() {
     const slug = document.body.dataset.project;
     if (!slug || !window.B30Logos) return;
-    const meta = window.B30Logos.PROJECTS.find(p => p.slug === slug);
-    const c = CONTENT[slug] || {};
-    if (!meta) return;
 
-    // Page title
-    document.title = `${meta.name} · 2030B Ecosystem`;
+    const meta = window.B30Logos.PROJECTS.find(p => p.slug === slug);
+    if (!meta) return;
 
     const root = document.getElementById('project-root');
     if (!root) return;
 
+    // ---- All translated strings ------------------------------------------
+    // Project meta name from common bundle (so the H1 itself is localized).
+    const projectName       = t(`projects.${slug}.name`);
+    const projectDim        = t(`projects.${slug}.dim`);
+    const verseAr           = t(`projects.${slug}.verse`);          // arabic verse
+    const verseEn           = t(`projects.${slug}.verse_en`);       // english/translated gloss
+    const verseRef          = t(`projects.${slug}.verse_ref`);
+    const statusLabel       = t(`status_labels.${meta.status}`);
+    const currencyName      = t(`projects.${slug}.currency_name`);
+
+    // Per-project narrative content
+    const tagline           = t(`projects_content.${slug}.tagline`);
+    const summary           = t(`projects_content.${slug}.summary`);
+    const disease           = t(`projects_content.${slug}.disease`);
+    const tools             = tArr(`projects_content.${slug}.tools`);
+    const books             = tArr(`projects_content.${slug}.books`);
+    const community         = t(`projects_content.${slug}.community`);
+
+    // UI labels
+    const L = {
+      // submenu
+      smOverview:  t('project_ui.submenu.overview'),
+      smVision:    t('project_ui.submenu.vision'),
+      smBooks:     t('project_ui.submenu.books'),
+      smWebbook:   t('project_ui.submenu.webbook'),
+      smTools:     t('project_ui.submenu.tools'),
+      smPath:      t('project_ui.submenu.path'),
+      smCommunity: t('project_ui.submenu.community'),
+      smRoadmap:   t('project_ui.submenu.roadmap'),
+      smJoin:      t('project_ui.submenu.join'),
+
+      // hero
+      heroJoin:        t('project_ui.labels.hero_join_prefix') !== 'project_ui.labels.hero_join_prefix'
+        ? t('project_ui.labels.hero_join_prefix')
+        : t('project_ui.labels.join_button_prefix'),
+      readBooks:       t('project_ui.labels.read_books') !== 'project_ui.labels.read_books'
+        ? t('project_ui.labels.read_books')
+        : t('project_ui.submenu.books'),
+
+      // overview
+      tool:            t('project_ui.labels.tool'),
+      currency:        t('project_ui.labels.currency'),
+      year:            t('project_ui.labels.year'),
+      diseaseAddr:     t('project_ui.labels.disease_addressed'),
+
+      // vision
+      visionChip:      t('project_ui.labels.vision_chip'),
+      anchorTitle:     t('project_ui.labels.anchor_title'),
+
+      // books
+      booksChip:       t('project_ui.labels.books_chip'),
+      booksTitleSfx:   t('project_ui.labels.books_title_suffix'),
+      allBooksCta:     t('project_ui.labels.all_books_cta'),
+      readSample:      t('project_ui.labels.read_sample'),
+      buyBook:         t('project_ui.labels.buy_book'),
+      bookPriceUnit:   t('project_ui.labels.book_price'),
+
+      // webbook
+      webbookChip:     t('project_ui.labels.webbook_chip'),
+      webbookTitleSfx: t('project_ui.labels.webbook_title_prefix'),
+      webbookAbout:    t('project_ui.labels.webbook_about'),
+      webbookCta:      t('project_ui.labels.webbook_cta', { project: projectName }),
+      wbVersioned:     t('project_ui.labels.webbook_lines.versioned'),
+      wbMultilingual:  t('project_ui.labels.webbook_lines.multilingual'),
+      wbAccessible:    t('project_ui.labels.webbook_lines.accessible'),
+      wbCitations:     t('project_ui.labels.webbook_lines.citations'),
+      wbMarginalia:    t('project_ui.labels.webbook_lines.marginalia'),
+
+      // tools
+      toolsChip:       t('project_ui.labels.tools_chip'),
+      toolsTitlePre:   t('project_ui.labels.tools_title_prefix'),
+      toolsTitleSfx:   t('project_ui.labels.tools_title_suffix'),
+
+      // path
+      pathChip:        t('project_ui.labels.path_chip'),
+      pathTitle:       t('project_ui.labels.path_title'),
+      l1t: t('project_ui.labels.path_levels.l1_t'), l1d: t('project_ui.labels.path_levels.l1_d'),
+      l2t: t('project_ui.labels.path_levels.l2_t'), l2d: t('project_ui.labels.path_levels.l2_d'),
+      l3t: t('project_ui.labels.path_levels.l3_t'), l3d: t('project_ui.labels.path_levels.l3_d'),
+      l4t: t('project_ui.labels.path_levels.l4_t'), l4d: t('project_ui.labels.path_levels.l4_d'),
+
+      // community
+      communityChip:   t('project_ui.labels.community_chip'),
+      communityTitle:  t('project_ui.labels.community_title'),
+      discussions:     t('project_ui.labels.discussions'),
+      events:          t('project_ui.labels.events'),
+      testimonial:     t('project_ui.labels.testimonial'),
+      testAttrPre:     t('project_ui.labels.testimonial_attr_prefix'),
+      testAttrSfx:     t('project_ui.labels.testimonial_attr_suffix'),
+
+      // roadmap
+      roadmapChip:     t('project_ui.labels.roadmap_chip'),
+      roadmapTitlePre: t('project_ui.labels.roadmap_title_prefix'),
+      roadmapTitleSfx: t('project_ui.labels.roadmap_title_suffix'),
+      y0t: t('project_ui.labels.roadmap_steps.y0_t'), y0d: t('project_ui.labels.roadmap_steps.y0_d'),
+      y1t: t('project_ui.labels.roadmap_steps.y1_t'), y1d: t('project_ui.labels.roadmap_steps.y1_d'),
+      y2t: t('project_ui.labels.roadmap_steps.y2_t'), y2d: t('project_ui.labels.roadmap_steps.y2_d'),
+      y3t: t('project_ui.labels.roadmap_steps.y3_t'), y3d: t('project_ui.labels.roadmap_steps.y3_d'),
+
+      // join
+      joinChip:        t('project_ui.labels.join_chip'),
+      joinTitlePre:    t('project_ui.labels.join_title_prefix'),
+      joinTitleSfx:    t('project_ui.labels.join_title_suffix'),
+      joinBody:        t('project_ui.labels.join_body'),
+      joinNamePh:      t('project_ui.labels.join_name_ph'),
+      joinEmailPh:     t('project_ui.labels.join_email_ph'),
+      joinMotivPre:    t('project_ui.labels.join_motivation_ph_prefix'),
+      joinBtnPre:      t('project_ui.labels.join_button_prefix')
+    };
+
+    // Page title
+    document.title = `${projectName} · 2030B Ecosystem`;
+
+    // SelfAI letter from slug (e.g. "S" for smarter, "Br" for braver)
+    const selfAILetter = (() => {
+      if (slug === 'braver') return 'Br';
+      if (slug === 'freer')  return 'Fr';
+      return slug.charAt(0).toUpperCase();
+    })();
+
+    // -------------------------------------------------------------------
+    // Build the page HTML
+    // -------------------------------------------------------------------
     root.innerHTML = `
     <!-- HERO -->
     <section class="pt-32 pb-16 relative overflow-hidden">
@@ -148,15 +213,21 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
           <div data-rv="up">
-            <span class="chip chip-${slug}">${meta.dim}</span>
+            <span class="chip chip-${slug}">${esc(projectDim)}</span>
             <h1 class="font-display font-bold text-5xl lg:text-7xl mt-4 tracking-tight leading-[1.05] text-slate-900 dark:text-white">
-              ${meta.name}.
+              ${esc(projectName)}.
             </h1>
-            <p class="mt-4 text-2xl gt-${slug} font-display">${c.tagline || ''}</p>
-            <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-xl">${c.summary || ''}</p>
+            <p class="mt-4 text-2xl gt-${slug} font-display">${esc(tagline)}</p>
+            <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-xl">${esc(summary)}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="join.html?journey=learner&project=${slug}" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">Join · ${meta.name} <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-              <a href="#books" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i> Read the books</a>
+              <a href="join.html?journey=learner&project=${slug}" class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+                ${esc(L.heroJoin)} · ${esc(projectName)}
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#books" class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                ${esc(L.readBooks)}
+              </a>
             </div>
           </div>
           <div class="relative" data-rv="zoom">
@@ -171,31 +242,41 @@
     <!-- SUB-MENU strip -->
     <nav class="border-y border-slate-200/60 dark:border-white/5 bg-white/60 dark:bg-slate-950/60 backdrop-blur sticky top-20 z-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-6 overflow-x-auto no-scrollbar text-sm py-3">
-        <a href="#overview" class="link-underline whitespace-nowrap">Overview</a>
-        <a href="#vision"   class="link-underline whitespace-nowrap">Vision</a>
-        <a href="#books"    class="link-underline whitespace-nowrap">Books</a>
-        <a href="#webbooks" class="link-underline whitespace-nowrap">WebBooks</a>
-        <a href="#tools"    class="link-underline whitespace-nowrap">Tools</a>
-        <a href="#path"     class="link-underline whitespace-nowrap">Learning path</a>
-        <a href="#community" class="link-underline whitespace-nowrap">Community</a>
-        <a href="#roadmap"  class="link-underline whitespace-nowrap">Roadmap</a>
-        <a href="#join"     class="link-underline whitespace-nowrap">Join</a>
+        <a href="#overview"  class="link-underline whitespace-nowrap">${esc(L.smOverview)}</a>
+        <a href="#vision"    class="link-underline whitespace-nowrap">${esc(L.smVision)}</a>
+        <a href="#books"     class="link-underline whitespace-nowrap">${esc(L.smBooks)}</a>
+        <a href="#webbook"   class="link-underline whitespace-nowrap">${esc(L.smWebbook)}</a>
+        <a href="#tools"     class="link-underline whitespace-nowrap">${esc(L.smTools)}</a>
+        <a href="#path"      class="link-underline whitespace-nowrap">${esc(L.smPath)}</a>
+        <a href="#community" class="link-underline whitespace-nowrap">${esc(L.smCommunity)}</a>
+        <a href="#roadmap"   class="link-underline whitespace-nowrap">${esc(L.smRoadmap)}</a>
+        <a href="#join"      class="link-underline whitespace-nowrap">${esc(L.smJoin)}</a>
       </div>
     </nav>
 
     <!-- OVERVIEW -->
     <section id="overview" class="py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div class="glass rounded-2xl p-5"><div class="text-xs uppercase tracking-widest text-slate-500">Tool</div><div class="mt-1 font-semibold text-slate-900 dark:text-white">${meta.tool}</div></div>
-          <div class="glass rounded-2xl p-5"><div class="text-xs uppercase tracking-widest text-slate-500">Currency</div><div class="mt-1 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-            <span data-b30-currency="${meta.currency}" data-size="32"></span> ${meta.currency} — ${meta.currencyName}
-          </div></div>
-          <div class="glass rounded-2xl p-5"><div class="text-xs uppercase tracking-widest text-slate-500">Year</div><div class="mt-1 font-semibold text-slate-900 dark:text-white">${meta.year} · ${meta.status}</div></div>
+        <div class="grid sm:grid-cols-3 gap-4 stagger" data-rv="up">
+          <div class="glass rounded-2xl p-5">
+            <div class="text-xs uppercase tracking-widest text-slate-500">${esc(L.tool)}</div>
+            <div class="mt-1 font-semibold text-slate-900 dark:text-white">${esc(meta.tool)}</div>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <div class="text-xs uppercase tracking-widest text-slate-500">${esc(L.currency)}</div>
+            <div class="mt-1 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <span data-b30-currency="${meta.currency}" data-size="32"></span>
+              ${esc(meta.currency)} — ${esc(currencyName)}
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <div class="text-xs uppercase tracking-widest text-slate-500">${esc(L.year)}</div>
+            <div class="mt-1 font-semibold text-slate-900 dark:text-white">${esc(meta.year)} · ${esc(statusLabel)}</div>
+          </div>
         </div>
-        <div class="glass rounded-2xl p-6 mt-6">
-          <div class="text-xs uppercase tracking-widest text-slate-500">Disease addressed</div>
-          <div class="mt-2 text-slate-700 dark:text-slate-300">${c.disease || ''}</div>
+        <div class="glass rounded-2xl p-6 mt-6" data-rv="up">
+          <div class="text-xs uppercase tracking-widest text-slate-500">${esc(L.diseaseAddr)}</div>
+          <div class="mt-2 text-slate-700 dark:text-slate-300">${esc(disease)}</div>
         </div>
       </div>
     </section>
@@ -203,11 +284,11 @@
     <!-- VISION + VERSE -->
     <section id="vision" class="py-20 bg-slate-50 dark:bg-slate-900/40 relative overflow-hidden">
       <div class="absolute inset-0 mesh-bg opacity-30"></div>
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative">
-        <span class="chip chip-${slug}">Vision</span>
-        <h2 class="font-display font-bold text-3xl lg:text-4xl mt-4 text-slate-900 dark:text-white">A quiet anchor.</h2>
-        <blockquote class="verse mt-8 text-3xl text-slate-900 dark:text-white">${meta.verse}</blockquote>
-        <p class="verse-en mt-3 text-lg">"${meta.verseEn}" — ${meta.verseRef}</p>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative" data-rv="up">
+        <span class="chip chip-${slug}">${esc(L.visionChip)}</span>
+        <h2 class="font-display font-bold text-3xl lg:text-4xl mt-4 text-slate-900 dark:text-white">${esc(L.anchorTitle)}</h2>
+        <blockquote class="verse mt-8 text-3xl text-slate-900 dark:text-white">${esc(verseAr)}</blockquote>
+        <p class="verse-en mt-3 text-lg">"${esc(verseEn)}" — ${esc(verseRef)}</p>
       </div>
     </section>
 
@@ -215,39 +296,91 @@
     <section id="books" class="py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex items-end justify-between flex-wrap gap-3">
-          <div>
-            <span class="chip chip-${slug}">3 Books</span>
-            <h2 class="font-display font-bold text-3xl lg:text-4xl mt-3 text-slate-900 dark:text-white">The ${meta.name} library.</h2>
+          <div data-rv="up">
+            <span class="chip chip-${slug}">${esc(L.booksChip)}</span>
+            <h2 class="font-display font-bold text-3xl lg:text-4xl mt-3 text-slate-900 dark:text-white">
+              ${esc(projectName)} ${esc(L.booksTitleSfx)}
+            </h2>
           </div>
-          <a href="books.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2">All 30 books <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          <a href="books.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2">
+            ${esc(L.allBooksCta)} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
+
         <div class="mt-10 grid md:grid-cols-3 gap-5 stagger" data-rv="up">
-          ${(c.books || []).map(b => `
-            <a href="book.html" class="glass rounded-2xl p-6 tilt block group">
-              <div class="text-xs uppercase tracking-widest text-slate-500">${b.n}</div>
-              <h3 class="font-display font-bold text-xl mt-2 text-slate-900 dark:text-white group-hover:gt-${slug}">${b.t}</h3>
-              <p class="mt-2 text-sm text-slate-500">${b.d}</p>
-              <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold link-underline" style="color:${meta.color}">Read sample <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-            </a>`).join('')}
+          ${books.map((b, idx) => `
+            <article class="b30-book-card glass rounded-2xl p-6 tilt shine relative overflow-hidden group flex flex-col"
+                     data-rv="up"
+                     style="--book-color:${meta.color}; --book-accent:${meta.accent}; animation-delay:${idx * 80}ms;">
+              <!-- decorative spine -->
+              <span class="absolute left-0 top-0 bottom-0 w-1.5"
+                    style="background:linear-gradient(180deg, ${meta.color}, ${meta.accent});"></span>
+
+              <!-- floating book glyph -->
+              <span class="absolute -right-6 -top-6 w-28 h-28 rounded-full opacity-20 group-hover:opacity-30 transition-opacity"
+                    style="background:radial-gradient(circle, ${meta.accent}, transparent 70%);"></span>
+
+              <div class="relative">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-widest font-semibold"
+                        style="color:${meta.color}">${esc(b.n)}</span>
+                  <span class="b30-book-price inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full text-white"
+                        style="background:linear-gradient(135deg, ${meta.color}, ${meta.accent});">
+                    ${num(b.price)} ${esc(L.bookPriceUnit)}
+                  </span>
+                </div>
+
+                <h3 class="font-display font-bold text-xl mt-3 text-slate-900 dark:text-white group-hover:gt-${slug} transition-colors">
+                  ${esc(b.t)}
+                </h3>
+                <p class="mt-2 text-sm text-slate-500 flex-1">${esc(b.d)}</p>
+
+                <div class="mt-5 flex items-center justify-between gap-3 flex-wrap">
+                  <a href="webbook-${slug}.html#book-${idx + 1}"
+                     class="inline-flex items-center gap-1 text-sm font-semibold link-underline"
+                     style="color:${meta.color}">
+                    ${esc(L.readSample)} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </a>
+                  <a href="webbook-${slug}.html?book=${idx + 1}"
+                     class="b30-book-cta inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold text-white shadow-sm hover:shadow-lg transition-all"
+                     style="background:linear-gradient(135deg, ${meta.color}, ${meta.accent});">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                    ${esc(L.buyBook)}
+                  </a>
+                </div>
+              </div>
+            </article>`).join('')}
         </div>
       </div>
     </section>
 
-    <!-- WEBBOOKS -->
-    <section id="webbooks" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+    <!-- WEBBOOK -->
+    <section id="webbook" class="py-16 bg-slate-50 dark:bg-slate-900/40">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
         <div data-rv="right">
-          <span class="chip chip-${slug}">WebBook</span>
-          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">${meta.name} as a living book.</h2>
-          <p class="mt-3 text-slate-500">Every project ships a WebBook — a versioned, multilingual, accessible-by-default web edition that updates with the field.</p>
-          <a href="webbooks.html" class="mt-5 inline-flex items-center gap-2 link-underline font-semibold" style="color:${meta.color}">About WebBooks <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          <span class="chip chip-${slug}">${esc(L.webbookChip)}</span>
+          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">
+            ${esc(projectName)} ${esc(L.webbookTitleSfx)}
+          </h2>
+          <p class="mt-3 text-slate-500">${esc(L.wbVersioned)} · ${esc(L.wbMultilingual)} · ${esc(L.wbAccessible)}.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="webbook-${slug}.html"
+               class="btn-primary rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="book-open-text" class="w-4 h-4"></i>
+              ${esc(L.webbookCta)}
+            </a>
+            <a href="webbooks.html"
+               class="btn-ghost rounded-xl px-5 py-3 text-sm font-semibold inline-flex items-center gap-2">
+              ${esc(L.webbookAbout)} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
         </div>
         <div class="glass rounded-2xl p-6 space-y-3 text-sm" data-rv="left">
-          <div class="flex items-center gap-3"><i data-lucide="git-branch" class="w-4 h-4 text-slate-500"></i> Versioned releases</div>
-          <div class="flex items-center gap-3"><i data-lucide="languages" class="w-4 h-4 text-slate-500"></i> Multilingual by design</div>
-          <div class="flex items-center gap-3"><i data-lucide="accessibility" class="w-4 h-4 text-slate-500"></i> Accessible-first reading</div>
-          <div class="flex items-center gap-3"><i data-lucide="quote" class="w-4 h-4 text-slate-500"></i> Citations + change log</div>
-          <div class="flex items-center gap-3"><i data-lucide="users" class="w-4 h-4 text-slate-500"></i> Reader marginalia</div>
+          <div class="flex items-center gap-3"><i data-lucide="git-branch"    class="w-4 h-4 text-slate-500"></i> ${esc(L.wbVersioned)}</div>
+          <div class="flex items-center gap-3"><i data-lucide="languages"     class="w-4 h-4 text-slate-500"></i> ${esc(L.wbMultilingual)}</div>
+          <div class="flex items-center gap-3"><i data-lucide="accessibility" class="w-4 h-4 text-slate-500"></i> ${esc(L.wbAccessible)}</div>
+          <div class="flex items-center gap-3"><i data-lucide="quote"         class="w-4 h-4 text-slate-500"></i> ${esc(L.wbCitations)}</div>
+          <div class="flex items-center gap-3"><i data-lucide="users"         class="w-4 h-4 text-slate-500"></i> ${esc(L.wbMarginalia)}</div>
         </div>
       </div>
     </section>
@@ -255,15 +388,20 @@
     <!-- TOOLS -->
     <section id="tools" class="py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <span class="chip chip-${slug}">Tools</span>
-        <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">What's in the ${meta.name} toolbox.</h2>
+        <div data-rv="up">
+          <span class="chip chip-${slug}">${esc(L.toolsChip)}</span>
+          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">
+            ${esc(L.toolsTitlePre)} ${esc(projectName)} ${esc(L.toolsTitleSfx)}
+          </h2>
+        </div>
         <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger" data-rv="up">
-          ${(c.tools || []).map(t => `
+          ${tools.map(toolName => `
             <li class="glass rounded-xl p-5 flex items-start gap-3">
-              <span class="w-9 h-9 rounded-lg flex items-center justify-center text-white shrink-0" style="background:${meta.color}">
+              <span class="w-9 h-9 rounded-lg flex items-center justify-center text-white shrink-0"
+                    style="background:${meta.color}">
                 <i data-lucide="wrench" class="w-4 h-4"></i>
               </span>
-              <div class="font-medium text-slate-900 dark:text-white">${t}</div>
+              <div class="font-medium text-slate-900 dark:text-white">${esc(toolName)}</div>
             </li>`).join('')}
         </ul>
       </div>
@@ -272,13 +410,31 @@
     <!-- LEARNING PATH -->
     <section id="path" class="py-20 bg-slate-50 dark:bg-slate-900/40">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <span class="chip chip-${slug}">Learning path</span>
-        <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">The four-level walk.</h2>
-        <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <li class="glass rounded-2xl p-5"><div class="font-display font-bold text-2xl" style="color:${meta.color}">L1</div><div class="font-semibold mt-1 text-slate-900 dark:text-white">Awareness</div><div class="text-sm text-slate-500 mt-1">Notice the dimension in your daily life.</div></li>
-          <li class="glass rounded-2xl p-5"><div class="font-display font-bold text-2xl" style="color:${meta.color}">L2</div><div class="font-semibold mt-1 text-slate-900 dark:text-white">Practice</div><div class="text-sm text-slate-500 mt-1">Daily exercises with SelfAI-${slug.charAt(0).toUpperCase()}.</div></li>
-          <li class="glass rounded-2xl p-5"><div class="font-display font-bold text-2xl" style="color:${meta.color}">L3</div><div class="font-semibold mt-1 text-slate-900 dark:text-white">Mastery</div><div class="text-sm text-slate-500 mt-1">Apply in real systems with reciprocity.</div></li>
-          <li class="glass rounded-2xl p-5"><div class="font-display font-bold text-2xl" style="color:${meta.color}">L4</div><div class="font-semibold mt-1 text-slate-900 dark:text-white">Service</div><div class="text-sm text-slate-500 mt-1">Walk beside others without judgment.</div></li>
+        <div data-rv="up">
+          <span class="chip chip-${slug}">${esc(L.pathChip)}</span>
+          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">${esc(L.pathTitle)}</h2>
+        </div>
+        <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 stagger" data-rv="up">
+          <li class="glass rounded-2xl p-5">
+            <div class="font-display font-bold text-2xl" style="color:${meta.color}">L1</div>
+            <div class="font-semibold mt-1 text-slate-900 dark:text-white">${esc(L.l1t)}</div>
+            <div class="text-sm text-slate-500 mt-1">${esc(L.l1d)}</div>
+          </li>
+          <li class="glass rounded-2xl p-5">
+            <div class="font-display font-bold text-2xl" style="color:${meta.color}">L2</div>
+            <div class="font-semibold mt-1 text-slate-900 dark:text-white">${esc(L.l2t)}</div>
+            <div class="text-sm text-slate-500 mt-1">${esc(L.l2d).replace('SelfAI-' + 'X', 'SelfAI-' + selfAILetter)}</div>
+          </li>
+          <li class="glass rounded-2xl p-5">
+            <div class="font-display font-bold text-2xl" style="color:${meta.color}">L3</div>
+            <div class="font-semibold mt-1 text-slate-900 dark:text-white">${esc(L.l3t)}</div>
+            <div class="text-sm text-slate-500 mt-1">${esc(L.l3d)}</div>
+          </li>
+          <li class="glass rounded-2xl p-5">
+            <div class="font-display font-bold text-2xl" style="color:${meta.color}">L4</div>
+            <div class="font-semibold mt-1 text-slate-900 dark:text-white">${esc(L.l4t)}</div>
+            <div class="text-sm text-slate-500 mt-1">${esc(L.l4d)}</div>
+          </li>
         </ol>
       </div>
     </section>
@@ -287,22 +443,26 @@
     <section id="community" class="py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1fr] gap-10 items-center">
         <div data-rv="right">
-          <span class="chip chip-${slug}">Community</span>
-          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">Walk with others.</h2>
-          <p class="mt-3 text-slate-500">${c.community || ''}</p>
+          <span class="chip chip-${slug}">${esc(L.communityChip)}</span>
+          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">${esc(L.communityTitle)}</h2>
+          <p class="mt-3 text-slate-500">${esc(community)}</p>
           <div class="mt-6 flex gap-3">
-            <a href="discussions.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4"></i> Discussions</a>
-            <a href="events.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i> Events</a>
+            <a href="discussions.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ${esc(L.discussions)}
+            </a>
+            <a href="events.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="calendar" class="w-4 h-4"></i> ${esc(L.events)}
+            </a>
           </div>
         </div>
         <div class="glass rounded-2xl p-6 relative overflow-hidden" data-rv="left">
           <div class="absolute inset-0 aurora opacity-30"></div>
           <div class="relative">
             <div class="flex -space-x-2">
-              ${[1,2,3,4,5].map(i => `<span class="w-10 h-10 rounded-full bg-gradient-to-br" style="background:linear-gradient(135deg, ${meta.color}, ${meta.accent}); border:2px solid var(--bg);"></span>`).join('')}
+              ${[1,2,3,4,5].map(() => `<span class="w-10 h-10 rounded-full" style="background:linear-gradient(135deg, ${meta.color}, ${meta.accent}); border:2px solid var(--bg);"></span>`).join('')}
             </div>
-            <p class="mt-4 italic text-slate-600 dark:text-slate-300">"The most generous, least pushy community I've ever joined."</p>
-            <p class="text-xs text-slate-500 mt-2">— Practitioner, ${meta.name} circle</p>
+            <p class="mt-4 italic text-slate-600 dark:text-slate-300">"${esc(L.testimonial)}"</p>
+            <p class="text-xs text-slate-500 mt-2">${esc(L.testAttrPre)} ${esc(projectName)} ${esc(L.testAttrSfx)}</p>
           </div>
         </div>
       </div>
@@ -311,13 +471,41 @@
     <!-- ROADMAP -->
     <section id="roadmap" class="py-20 bg-slate-50 dark:bg-slate-900/40">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <span class="chip chip-${slug}">Roadmap</span>
-        <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">Where ${meta.name} is going.</h2>
-        <ol class="mt-8 space-y-3">
-          <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl" style="color:${meta.color}">${meta.year}</span><div><div class="font-semibold text-slate-900 dark:text-white">Launch year</div><div class="text-sm text-slate-500">Foundational books, tools, SelfAI baseline.</div></div></li>
-          <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl" style="color:${meta.color}">+1</span><div><div class="font-semibold text-slate-900 dark:text-white">Cohort waves</div><div class="text-sm text-slate-500">Public learning + builder cohorts in 4-month arcs.</div></div></li>
-          <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl" style="color:${meta.color}">+2</span><div><div class="font-semibold text-slate-900 dark:text-white">Educator track</div><div class="text-sm text-slate-500">Teacher curriculum + classroom materials.</div></div></li>
-          <li class="glass rounded-xl p-5 flex gap-4"><span class="font-display font-bold text-xl" style="color:${meta.color}">2030</span><div><div class="font-semibold text-slate-900 dark:text-white">Integration</div><div class="text-sm text-slate-500">Cross-project SelfAI fusion + global cohorts.</div></div></li>
+        <div data-rv="up">
+          <span class="chip chip-${slug}">${esc(L.roadmapChip)}</span>
+          <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">
+            ${esc(L.roadmapTitlePre)} ${esc(projectName)} ${esc(L.roadmapTitleSfx)}
+          </h2>
+        </div>
+        <ol class="mt-8 space-y-3 stagger" data-rv="up">
+          <li class="glass rounded-xl p-5 flex gap-4">
+            <span class="font-display font-bold text-xl" style="color:${meta.color}">${esc(meta.year)}</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${esc(L.y0t)}</div>
+              <div class="text-sm text-slate-500">${esc(L.y0d)}</div>
+            </div>
+          </li>
+          <li class="glass rounded-xl p-5 flex gap-4">
+            <span class="font-display font-bold text-xl" style="color:${meta.color}">+1</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${esc(L.y1t)}</div>
+              <div class="text-sm text-slate-500">${esc(L.y1d)}</div>
+            </div>
+          </li>
+          <li class="glass rounded-xl p-5 flex gap-4">
+            <span class="font-display font-bold text-xl" style="color:${meta.color}">+2</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${esc(L.y2t)}</div>
+              <div class="text-sm text-slate-500">${esc(L.y2d)}</div>
+            </div>
+          </li>
+          <li class="glass rounded-xl p-5 flex gap-4">
+            <span class="font-display font-bold text-xl" style="color:${meta.color}">2030</span>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${esc(L.y3t)}</div>
+              <div class="text-sm text-slate-500">${esc(L.y3d)}</div>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -325,19 +513,29 @@
     <!-- JOIN -->
     <section id="join" class="py-20">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="glass rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div class="glass rounded-3xl p-8 sm:p-12 relative overflow-hidden" data-rv="up">
           <div class="absolute inset-0" style="background:linear-gradient(135deg, ${meta.color}22, ${meta.accent}22);"></div>
           <div class="relative">
-            <span class="chip chip-${slug}">Join</span>
-            <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">Begin ${meta.name} today.</h2>
-            <p class="mt-3 text-slate-500">No commitments. One tiny daily practice. Pause anytime.</p>
+            <span class="chip chip-${slug}">${esc(L.joinChip)}</span>
+            <h2 class="font-display font-bold text-3xl mt-3 text-slate-900 dark:text-white">
+              ${esc(L.joinTitlePre)} ${esc(projectName)} ${esc(L.joinTitleSfx)}
+            </h2>
+            <p class="mt-3 text-slate-500">${esc(L.joinBody)}</p>
             <form data-join class="mt-6 grid sm:grid-cols-2 gap-3">
-              <input name="name" required placeholder="Your name" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
-              <input name="email" type="email" required placeholder="you@domain.com" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
+              <input name="name" required placeholder="${esc(L.joinNamePh)}"
+                     class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
+              <input name="email" type="email" required placeholder="${esc(L.joinEmailPh)}"
+                     class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" />
               <input type="hidden" name="journey" value="learner" />
               <input type="hidden" name="project_interest" value="${slug}" />
-              <textarea name="motivation" rows="3" placeholder="(Optional) What draws you to ${meta.name}?" class="sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"></textarea>
-              <button type="submit" class="sm:col-span-2 btn-primary rounded-lg px-4 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2">Join ${meta.name} <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+              <textarea name="motivation" rows="3"
+                        placeholder="${esc(L.joinMotivPre)} ${esc(projectName)}?"
+                        class="sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+              <button type="submit"
+                      class="sm:col-span-2 btn-primary rounded-lg px-4 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                ${esc(L.joinBtnPre)} ${esc(projectName)}
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
             </form>
           </div>
         </div>
@@ -345,9 +543,63 @@
     </section>
     `;
 
-    if (window.B30Logos) window.B30Logos.renderAuto();
-    if (window.lucide) lucide.createIcons();
+    // ---- Post-injection wiring ------------------------------------------
+    // 1. Re-render auto logos (project glyphs, currency badges)
+    if (window.B30Logos && typeof window.B30Logos.renderAuto === 'function') {
+      window.B30Logos.renderAuto();
+    }
+
+    // 2. Re-create lucide icons inside the new DOM
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    // 3. Re-observe [data-rv] elements with the IntersectionObserver
+    //    so the freshly-injected sections actually fade in. Without this,
+    //    the [data-rv]{opacity:0} CSS rule keeps everything hidden.
+    if (window.B30Reveal && typeof window.B30Reveal.observe === 'function') {
+      window.B30Reveal.observe(root);
+    } else {
+      // Hard fallback: if the observer module isn't ready yet, force visibility.
+      root.querySelectorAll('[data-rv]').forEach(el => {
+        el.classList.add('rv-in');
+      });
+    }
+
+    // 4. Apply any [data-i18n] attributes that we *did* leave declarative
+    //    (safety in case translators add some via partials).
+    if (window.B30I18n && typeof window.B30I18n.apply === 'function') {
+      window.B30I18n.apply(root);
+    }
   }
 
-  document.addEventListener('DOMContentLoaded', render);
+  // -------------------------------------------------------------------------
+  // Boot
+  // -------------------------------------------------------------------------
+
+  function boot() {
+    // Wait for i18n to be ready (so the first paint already has translations).
+    if (window.B30I18n && window.B30I18n.ready && typeof window.B30I18n.ready.then === 'function') {
+      window.B30I18n.ready.then(() => {
+        render();
+        // Re-render whenever the user switches language.
+        if (typeof window.B30I18n.onChange === 'function') {
+          window.B30I18n.onChange(render);
+        }
+      }).catch(() => {
+        // Even if i18n boot fails, draw something (keys will leak but the
+        // page will not be blank).
+        render();
+      });
+    } else {
+      // i18n not present at all — degrade gracefully.
+      render();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();

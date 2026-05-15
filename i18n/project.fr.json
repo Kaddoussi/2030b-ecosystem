@@ -1,0 +1,197 @@
+{
+  "project_ui": {
+    "submenu": {
+      "overview": "Aperçu",
+      "vision": "Vision",
+      "books": "Livres",
+      "webbook": "WebBook",
+      "tools": "Outils",
+      "path": "Parcours d'apprentissage",
+      "community": "Communauté",
+      "roadmap": "Feuille de route",
+      "join": "Rejoindre"
+    },
+    "labels": {
+      "tool": "Outil",
+      "currency": "Monnaie",
+      "year": "Année",
+      "disease_addressed": "Mal traité",
+      "vision_chip": "Vision",
+      "anchor_title": "Une ancre tranquille.",
+      "books_chip": "3 livres",
+      "books_title_suffix": "bibliothèque.",
+      "all_books_cta": "Les 30 livres",
+      "read_sample": "Lire un extrait",
+      "buy_book": "Obtenir ce livre",
+      "book_price": "USDT",
+      "webbook_chip": "WebBook",
+      "webbook_title_prefix": "comme un livre vivant.",
+      "webbook_about": "À propos des WebBooks",
+      "webbook_cta": "Ouvrir le WebBook {project}",
+      "webbook_lines": {
+        "versioned": "Versions datées",
+        "multilingual": "Multilingue par conception",
+        "accessible": "Lecture accessible d'abord",
+        "citations": "Citations + journal des modifications",
+        "marginalia": "Annotations des lecteurs"
+      },
+      "tools_chip": "Outils",
+      "tools_title_prefix": "Ce qu'il y a dans la boîte à outils de",
+      "tools_title_suffix": ".",
+      "path_chip": "Parcours d'apprentissage",
+      "path_title": "La marche à quatre niveaux.",
+      "path_levels": {
+        "l1_t": "Conscience","l1_d": "Remarquer la dimension dans votre quotidien.",
+        "l2_t": "Pratique",  "l2_d": "Exercices quotidiens avec le SelfAI du projet.",
+        "l3_t": "Maîtrise",  "l3_d": "Appliquer dans des systèmes réels, avec réciprocité.",
+        "l4_t": "Service",   "l4_d": "Marcher aux côtés des autres, sans jugement."
+      },
+      "community_chip": "Communauté",
+      "community_title": "Marcher avec d'autres.",
+      "discussions": "Discussions",
+      "events": "Événements",
+      "testimonial": "La communauté la plus généreuse, la moins insistante que j'aie rejointe.",
+      "testimonial_attr_prefix": "— Praticien,",
+      "testimonial_attr_suffix": "cercle",
+      "roadmap_chip": "Feuille de route",
+      "roadmap_title_prefix": "Où va",
+      "roadmap_title_suffix": ".",
+      "roadmap_steps": {
+        "y0_t": "Année de lancement","y0_d": "Livres fondateurs, outils, SelfAI de base.",
+        "y1_t": "Vagues de cohortes","y1_d": "Apprentissage public + cohortes bâtisseurs en arcs de 4 mois.",
+        "y2_t": "Piste éducateur",   "y2_d": "Programme enseignant + matériel de classe.",
+        "y3_t": "Intégration",        "y3_d": "Fusion SelfAI inter-projets + cohortes mondiales."
+      },
+      "join_chip": "Rejoindre",
+      "join_title_prefix": "Commencer",
+      "join_title_suffix": "aujourd'hui.",
+      "join_body": "Sans engagement. Une petite pratique quotidienne. Pause à tout moment.",
+      "join_name_ph": "Votre nom",
+      "join_email_ph": "vous@domaine.com",
+      "join_motivation_ph_prefix": "(Optionnel) Qu'est-ce qui vous attire vers",
+      "join_button_prefix": "Rejoindre"
+    }
+  },
+  "projects_content": {
+    "smarter": {
+      "tagline": "Entraîne l'esprit. Raisonne comme un artisan.",
+      "summary": "Be Smarter est le bras opérationnel de l'écosystème : un terrain d'entraînement quotidien pour le raisonnement humain. Livres, exercices, SelfAI-S et crédits CTC vous mènent de la conscience de vos schémas de pensée à la maîtrise de l'argumentation soignée.",
+      "disease": "Négligence du savoir. Esprits qui cessent de raisonner.",
+      "tools": ["Invites de raisonnement quotidiennes", "Registre de crédits CTC", "Coach SelfAI-S", "Boîte à outils de pensée", "Cercles d'étude en cohortes"],
+      "books": [
+        { "n": "Livre 01", "t": "L'esprit qui raisonne", "d": "Pourquoi votre esprit doit s'entraîner, et comment commencer.", "price": 30 },
+        { "n": "Livre 02", "t": "Outils de la pensée",   "d": "Les 30 mouvements mentaux que réutilisent les grands penseurs.", "price": 30 },
+        { "n": "Livre 03", "t": "Penser en public",      "d": "Raisonner en partageant, en s'aiguisant, en survivant.",         "price": 30 }
+      ],
+      "community": "Cercles hebdomadaires ouverts. Partagez une chaîne de raisonnement, recevez une critique douce, repartez avec un esprit plus affûté."
+    },
+    "honester": {
+      "tagline": "Entraîne la conscience. Pèse ce que tu dis.",
+      "summary": "Be Honester restaure la confiance — d'abord en soi, puis entre les personnes. Les jetons TIC récompensent l'intégrité constante, et SelfAI-H vous accompagne dans les tests de vérité du quotidien.",
+      "disease": "Crise de confiance. Des mots qui ne veulent plus dire ce qu'ils disent.",
+      "tools": ["Vérification d'intégrité quotidienne", "Registre TIC", "Miroir SelfAI-H", "Modèles d'honnêteté dans le conflit", "Suivi des promesses"],
+      "books": [
+        { "n": "Livre 04", "t": "Le témoin intérieur", "d": "Écouter la voix silencieuse qui sait.", "price": 30 },
+        { "n": "Livre 05", "t": "Promesses tenues",    "d": "Une petite économie de confiance, faite à la main.", "price": 30 },
+        { "n": "Livre 06", "t": "Conflit honnête",     "d": "Se disputer sans mentir, rester ami.", "price": 30 }
+      ],
+      "community": "Cercles d'honnêteté où le coût de la vérité est partagé et la pratique est douce."
+    },
+    "healthier": {
+      "tagline": "Entraîne le corps. Honore le vaisseau.",
+      "summary": "Be Healthier reprend le corps comme partenaire de vie, non comme une chose à optimiser. Les crédits VTC suivent les soins quotidiens discrets ; SelfAI-V adapte la pratique à votre vraie vie.",
+      "disease": "Négligence physique. Des corps traités comme des accessoires.",
+      "tools": ["Vérification corporelle quotidienne", "Registre VTC", "Coach SelfAI-V", "Journal sommeil/mouvement/repas", "Protocoles de récupération"],
+      "books": [
+        { "n": "Livre 07", "t": "Les corps ne sont pas des machines", "d": "La fin de l'optimisation, le début du partenariat.", "price": 30 },
+        { "n": "Livre 08", "t": "Une journée plus petite",            "d": "De petites pratiques quotidiennes qui composent sur des décennies.", "price": 30 },
+        { "n": "Livre 09", "t": "Bien se reposer",                    "d": "L'art oublié de la restauration.", "price": 30 }
+      ],
+      "community": "Espaces communautaires accueillants au mouvement, asynchrones et sans jugement."
+    },
+    "creater": {
+      "tagline": "Entraîne l'imagination. Crée avec bienveillance.",
+      "summary": "Be Creater réveille le don endormi de l'imagination — sans en faire un spectacle. Les crédits INC récompensent la création, le partage et l'aide à la création des autres.",
+      "disease": "Mort de l'imagination. Vies copiées-collées.",
+      "tools": ["Invites d'imagination quotidiennes", "Registre INC", "Muse SelfAI-C", "Modèles « projet en public »", "Kit critique sans cruauté"],
+      "books": [
+        { "n": "Livre 10", "t": "L'imagination oisive",   "d": "Pourquoi rêvasser est une discipline, pas une distraction.", "price": 30 },
+        { "n": "Livre 11", "t": "Fais une petite chose",  "d": "Un chemin de 30 jours de la page blanche à la livraison.",    "price": 30 },
+        { "n": "Livre 12", "t": "Critique sans cruauté",  "d": "Donner et recevoir des retours qui font grandir.",            "price": 30 }
+      ],
+      "community": "Cercles de création-partage, pas de démonstration. Le processus est honoré, pas seulement le poli."
+    },
+    "kinder": {
+      "tagline": "Entraîne l'esprit. L'amour est une pratique.",
+      "summary": "Be Kinder traite la compassion comme un artisanat. Les crédits SCC circulent quand vous accompagnez quelqu'un dans la difficulté. SelfAI-K vous aide à remarquer les moments où la bienveillance est possible.",
+      "disease": "Épidémie de solitude. Esprits sans contact.",
+      "tools": ["Invite de bienveillance quotidienne", "Registre SCC", "Auditeur SelfAI-K", "Protocoles de témoignage", "Frontières avec miséricorde"],
+      "books": [
+        { "n": "Livre 13", "t": "La bienveillance est un savoir-faire", "d": "Pourquoi l'amour doit être pratiqué, non supposé.", "price": 30 },
+        { "n": "Livre 14", "t": "Comment s'asseoir avec quelqu'un",    "d": "L'art perdu de la présence.",                       "price": 30 },
+        { "n": "Livre 15", "t": "Miséricorde sans épuisement",          "d": "Aimer les autres sans se perdre.",                  "price": 30 }
+      ],
+      "community": "Cercles d'écoute tranquilles, groupes d'accompagnement légers, cliniques de langage bienveillant."
+    },
+    "braver": {
+      "tagline": "Entraîne la volonté. Bouge quand c'est dur.",
+      "summary": "Be Braver est une pratique au long cours pour faire le bien malgré la peur. Les crédits WPC suivent les petits actes de courage. SelfAI-Br vous aide à réduire la peur à une taille faisable.",
+      "disease": "Désespoir tranquille. Volontés sans courage.",
+      "tools": ["Inventaire de peur quotidien", "Registre WPC", "Coach SelfAI-Br", "Protocoles de petits courages", "Kit de récupération après échec"],
+      "books": [
+        { "n": "Livre 16", "t": "La plus petite chose courageuse", "d": "Pourquoi le courage se construit petit pas par petit pas.", "price": 30 },
+        { "n": "Livre 17", "t": "Après l'échec",                   "d": "Le retour à l'action en 7 jours.",                          "price": 30 },
+        { "n": "Livre 18", "t": "Courageux ensemble",              "d": "Comment les groupes portent le courage quand l'individu s'épuise.", "price": 30 }
+      ],
+      "community": "Partenaires de pacte, cercles de nommage de la peur, parrains de courage."
+    },
+    "wiser": {
+      "tagline": "Entraîne la sagesse. Vois plus loin que l'information.",
+      "summary": "Be Wiser est le compagnon lent du rapide Smarter. Les crédits WDC récompensent la profondeur, la patience et l'intégration du savoir dans la vie. SelfAI-W invite à la pause.",
+      "disease": "Information sans sagesse. Vitesse sans profondeur.",
+      "tools": ["Invite hebdomadaire de réflexion", "Registre WDC", "Voix d'aîné SelfAI-W", "Journal de long arc", "Entretiens de sagesse"],
+      "books": [
+        { "n": "Livre 19", "t": "Celui qui sait lentement",  "d": "Comment la sagesse grandit sous conditions de patience.", "price": 30 },
+        { "n": "Livre 20", "t": "Poser de meilleures questions","d": "Les questions qui changent tout.",                     "price": 30 },
+        { "n": "Livre 21", "t": "Sagesse en public",         "d": "Mener avec profondeur dans un monde rapide.",            "price": 30 }
+      ],
+      "community": "Binômes aîné-apprenant, cercles de lecture lente, archives d'entretiens de sagesse."
+    },
+    "fairer": {
+      "tagline": "Entraîne le sens de la justice. Relève le plus petit.",
+      "summary": "Be Fairer, c'est la justice comme pratique quotidienne — à la maison, au travail, sur la place publique. Les crédits JEC récompensent ceux qui se tiennent du côté des sans-leviers.",
+      "disease": "Fatigue de l'injustice. Les puissants protégés, les petits ignorés.",
+      "tools": ["Audit d'équité quotidien", "Registre JEC", "Avocat SelfAI-F", "Modèles de cartographie du pouvoir", "Protocoles de réparation"],
+      "books": [
+        { "n": "Livre 22", "t": "Une plus petite justice",   "d": "La justice dans la pièce où vous êtes, aujourd'hui.", "price": 30 },
+        { "n": "Livre 23", "t": "Réparer avant de réformer", "d": "Pourquoi la réparation doit précéder la réforme.",   "price": 30 },
+        { "n": "Livre 24", "t": "Le pouvoir, honnêtement",   "d": "Nommer le pouvoir sans l'armer.",                    "price": 30 }
+      ],
+      "community": "Cliniques de cartographie du pouvoir, viviers de médiateurs, cercles de réparation."
+    },
+    "freer": {
+      "tagline": "Entraîne la liberté intérieure. Choisis, ne réagis pas.",
+      "summary": "Be Freer démêle les chaînes que nous prenons pour identité. Les crédits FLC suivent les moments de choix conscient. SelfAI-Fr révèle doucement les schémas automatiques.",
+      "disease": "Non-liberté intérieure. Chaînes prises pour identité.",
+      "tools": ["Invite d'observation de schéma", "Registre FLC", "Observateur SelfAI-Fr", "Cartes déclencheur→choix", "Rituels de déliaison"],
+      "books": [
+        { "n": "Livre 25", "t": "La cage tranquille",       "d": "Comment la liberté se perd sans que personne ne ferme la porte.", "price": 30 },
+        { "n": "Livre 26", "t": "De la réaction au choix",  "d": "Étapes pratiques pour le moment intermédiaire.",                  "price": 30 },
+        { "n": "Livre 27", "t": "Peuples libres, systèmes libres","d": "Liberté intérieure et institutions extérieures.",          "price": 30 }
+      ],
+      "community": "Groupes de nommage de schémas, coachs de choix, retraites de déliaison."
+    },
+    "grateful": {
+      "tagline": "Entraîne la gratitude. Remarque ce qui est déjà donné.",
+      "summary": "Be Grateful entraîne l'œil à voir ce qui est déjà présent. Les crédits GRC suivent la pratique. SelfAI-G murmure des rappels de l'abondance quotidienne devant laquelle la plupart passent.",
+      "disease": "Insatiabilité. Des yeux toujours sur ce qui manque.",
+      "tools": ["Invite de gratitude quotidienne", "Registre GRC", "Témoin SelfAI-G", "Modèles de lettre de remerciement", "Journal de suffisance"],
+      "books": [
+        { "n": "Livre 28", "t": "Déjà donné",              "d": "Une théologie de l'attention.",                          "price": 30 },
+        { "n": "Livre 29", "t": "Lettres de remerciement","d": "Une pratique qui change l'auteur et le destinataire.",   "price": 30 },
+        { "n": "Livre 30", "t": "Assez",                  "d": "Comment la suffisance devient un bien public.",          "price": 30 }
+      ],
+      "community": "Cercles d'écriture de lettres, capsules de remerciements quotidiens, salons de suffisance."
+    }
+  }
+}

@@ -59,7 +59,23 @@
     const rvIO = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rv-in'); rvIO.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('[data-rv]').forEach(el => rvIO.observe(el));
+    function observeRv(scope) {
+      (scope || document).querySelectorAll('[data-rv]:not(.rv-in)').forEach(el => rvIO.observe(el));
+    }
+    observeRv();
+    // Re-observe whenever new sections are injected (project-page.js, books.html, etc.)
+    window.B30Reveal = { observe: observeRv };
+    const mo = new MutationObserver(muts => {
+      muts.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType !== 1) return;
+        if (n.matches && n.matches('[data-rv]')) rvIO.observe(n);
+        if (n.querySelectorAll) n.querySelectorAll('[data-rv]:not(.rv-in)').forEach(el => rvIO.observe(el));
+      }));
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Safety net: after 3.5s every [data-rv] that is still hidden gets revealed
+    // anyway, so users can never see a blank page if the observer missed.
+    setTimeout(() => document.documentElement.classList.add('rv-ready'), 3500);
 
     // Spotlight cursor
     document.querySelectorAll('.spotlight').forEach(el => {

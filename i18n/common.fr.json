@@ -1,0 +1,201 @@
+{
+  "_meta": { "language": "Français", "dir": "ltr", "version": 1 },
+  "brand": {
+    "name": "Écosystème 2030B",
+    "tagline": "Un humain complet d'ici 2030.",
+    "description": "Un écosystème éducatif et d'innovation à long terme de 10 projets, 30 livres et 10 monnaies — un pour chaque dimension d'un humain complet."
+  },
+  "nav": {
+    "home": "Accueil",
+    "join": "Nous rejoindre",
+    "language": "Langue",
+    "account": "Compte",
+    "theme_toggle": "Changer de thème",
+    "menu": "Menu",
+    "newsletter_placeholder": "vous@domaine.com",
+    "newsletter_button": "S'abonner",
+    "newsletter_hint": "Notes mensuelles des 10 projets. Sans bruit.",
+    "footer_copyright": "© 2026 Écosystème 2030B · Fondé par Maher · Idées ouvertes, outils bienveillants."
+  },
+  "footer": {
+    "ecosystem": "Écosystème",
+    "projects": "Projets",
+    "build_with_us": "Construire avec nous",
+    "resources": "Ressources",
+    "links": {
+      "overview": "Aperçu",
+      "vision": "Vision",
+      "principles": "Principes",
+      "map": "Carte",
+      "roadmap": "Feuille de route",
+      "all_projects": "Les 10 projets",
+      "books_30": "Les 30 livres",
+      "webbooks": "WebBooks",
+      "journeys": "Parcours",
+      "programs": "Programmes",
+      "community": "Communauté",
+      "library": "Bibliothèque",
+      "glossary": "Glossaire",
+      "faqs": "FAQ",
+      "news": "Actualités",
+      "about": "À propos de Maher",
+      "contact": "Contact"
+    }
+  },
+  "mega": {
+    "ecosystem": {
+      "title": "Écosystème",
+      "start": "Démarrer",
+      "foundations": "Fondations",
+      "promo_tag": "Équation",
+      "promo_title": "Humain complet = ∑(10 dimensions)",
+      "promo_body": "Intelligent + Honnête + Sain + Créatif + Bienveillant + Courageux + Sage + Juste + Libre + Reconnaissant.",
+      "items": {
+        "home_t": "Accueil",           "home_d": "Bienvenue dans 2030B.",
+        "start_t": "Commencer ici",    "start_d": "Votre orientation en 5 minutes.",
+        "overview_t": "Aperçu",        "overview_d": "L'écosystème en un coup d'œil.",
+        "vision_t": "Vision",          "vision_d": "Un humain complet d'ici 2030.",
+        "principles_t": "Principes",   "principles_d": "7 principes serviteurs, pas réparateurs.",
+        "map_t": "Carte",              "map_d": "10 dimensions, 10 jetons, une carte.",
+        "roadmap_t": "Feuille de route","roadmap_d": "Calendrier 2025 → 2030."
+      }
+    },
+    "projects": {
+      "title": "Projets",
+      "building": "Opérationnel & en construction",
+      "design": "En conception (édition 10 projets)",
+      "index": "Index",
+      "promo_tag": "À la une",
+      "promo_title": "Be Smarter — opérationnel",
+      "promo_body": "Crédits CTC. Exercices de raisonnement quotidiens. SelfAI-S en production.",
+      "items": {
+        "all_t": "Les 10 projets", "all_d": "Grille + tableau comparatif.",
+        "cur_t": "10 monnaies",    "cur_d": "CTC, TIC, VTC, INC, SCC, …"
+      }
+    },
+    "books": {
+      "title": "Livres",
+      "all": "Les 30 livres",
+      "webbooks": "WebBooks",
+      "promo_tag": "Vivant",
+      "promo_title": "Technologie WebBook",
+      "promo_body": "Des livres comme du logiciel. Versionnés, cités, multilingues, accessibles par défaut.",
+      "items": {
+        "all_t": "Tous les livres",        "all_d": "Parcourir toute la bibliothèque.",
+        "by_proj_t": "Par projet",         "by_proj_d": "Livres pour chacun des 10.",
+        "by_journey_t": "Par parcours",    "by_journey_d": "Lecteur / Bâtisseur / Éducateur.",
+        "sample_t": "Chapitre d'exemple",  "sample_d": "Lire le début du livre 1.",
+        "wb_home_t": "Accueil WebBooks",   "wb_home_d": "Livres vivants, évolutifs.",
+        "wb_auth_t": "Pour les auteurs",   "wb_auth_d": "Écrivez une fois, mettez à jour pour toujours.",
+        "wb_read_t": "Pour les lecteurs",  "wb_read_d": "Une nouvelle façon de lire en profondeur.",
+        "wb_org_t": "Pour les organisations","wb_org_d": "Bases de connaissances qui apprennent."
+      }
+    },
+    "learn": {
+      "title": "Apprendre",
+      "journeys": "Parcours",
+      "programs": "Programmes",
+      "library_tools": "Bibliothèque & outils",
+      "promo_tag": "Cohorte",
+      "promo_title": "Cohorte d'apprentissage du printemps",
+      "promo_body": "12 semaines · 5 dimensions · 1 petit groupe · 0 bruit.",
+      "items": {
+        "j_reader_t": "Lecteur",       "j_reader_d": "Pour les esprits curieux.",
+        "j_learner_t": "Apprenant",    "j_learner_d": "Exercices quotidiens + SelfAI.",
+        "j_builder_t": "Bâtisseur",    "j_builder_d": "Construire un module.",
+        "j_educator_t": "Éducateur",   "j_educator_d": "Enseigner avec le programme.",
+        "j_partner_t": "Partenaire",   "j_partner_d": "Apporter 2030B à votre org.",
+        "j_contributor_t": "Contributeur","j_contributor_d": "Traduire, coder, accompagner.",
+        "p_learning_t": "Apprentissage","p_learning_d": "Parcours guidé de 12 semaines.",
+        "p_builder_t": "Construction", "p_builder_d": "Livrer un module en 90 jours.",
+        "p_educator_t": "Éducation",   "p_educator_d": "Piste enseignant en cohorte.",
+        "p_partner_t": "Partenariat",  "p_partner_d": "Pilote avec votre équipe.",
+        "library_t": "Bibliothèque",   "library_d": "Lectures & visionnages choisis.",
+        "glossary_t": "Glossaire",     "glossary_d": "Termes clés, simplement définis.",
+        "faqs_t": "FAQ",               "faqs_d": "Ce que tout le monde demande d'abord.",
+        "news_t": "Actualités",        "news_d": "Notes de terrain & sorties."
+      }
+    },
+    "community": {
+      "title": "Communauté",
+      "people": "Personnes",
+      "about": "À propos & contact",
+      "build": "Construire & livrer",
+      "promo_tag": "Ouvert",
+      "promo_title": "Serviteurs, pas réparateurs",
+      "promo_body": "Nous construisons des outils. Les humains choisissent de les utiliser, modifier ou ignorer.",
+      "items": {
+        "home_t": "Accueil communauté","home_d": "Qui construit cela avec nous.",
+        "disc_t": "Discussions",        "disc_d": "Forums ouverts par projet.",
+        "evt_t": "Événements",          "evt_d": "Cohortes, conférences, retraites.",
+        "contrib_t": "Contributeurs",  "contrib_d": "Honorer celles et ceux qui aident.",
+        "maher_t": "À propos de Maher","maher_d": "Auteur · fondateur · développeur.",
+        "contact_t": "Contact",         "contact_d": "Joindre vite la bonne personne.",
+        "join_t": "Rejoindre",          "join_d": "Choisir le parcours qui vous convient.",
+        "news_t": "Lettre",             "news_d": "Mensuelle. Sans bruit.",
+        "heros_t": "Bibliothèque héros","heros_d": "12 variantes de hero animées.",
+        "sect_t": "Bibliothèque sections","sect_d": "28 sections prêtes.",
+        "docs_t": "Documentation",     "docs_d": "Réutilisez le kit pour de nouveaux sites.",
+        "blocks_t": "Bibliothèque blocs","blocks_d": "Chaque bloc en une page."
+      }
+    }
+  },
+  "language_drawer": {
+    "title": "Choisissez votre langue",
+    "subtitle": "Le site recharge ses textes depuis les fichiers JSON. Votre choix est mémorisé sur cet appareil.",
+    "default_badge": "Par défaut",
+    "save": "Enregistrer la langue"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "read_more": "Lire plus",
+    "learn_more": "En savoir plus",
+    "view_all": "Tout voir",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent"
+  },
+  "projects": {
+    "smarter":   { "name": "Be Smarter",   "dim": "Esprit / Raison",          "tool": "Esprits humains",        "currency_name": "Crédit cognitif / d'entraînement",   "verse_en": "Ne raisonnent-ils donc pas ?",                       "verse_ref": "Coran 36:68",  "status": "opérationnel" },
+    "honester":  { "name": "Be Honester",  "dim": "Cœur / Conscience",        "tool": "Consciences humaines",   "currency_name": "Crédit de vérité / intégrité",       "verse_en": "Et soyez avec les véridiques.",                       "verse_ref": "Coran 9:119",  "status": "en construction" },
+    "healthier": { "name": "Be Healthier", "dim": "Corps / Vitalité",         "tool": "Corps humains",          "currency_name": "Crédit de vitalité / santé",         "verse_en": "Et ne gaspillez pas.",                                "verse_ref": "Coran 7:31",   "status": "conception" },
+    "creater":   { "name": "Be Creater",   "dim": "Imagination / Innovation", "tool": "Imagination humaine",    "currency_name": "Crédit d'imagination / innovation",  "verse_en": "Qui a parfait tout ce qu'Il a créé.",                  "verse_ref": "Coran 32:7",   "status": "conception" },
+    "kinder":    { "name": "Be Kinder",    "dim": "Esprit / Miséricorde",     "tool": "Esprits humains",        "currency_name": "Crédit de compassion / esprit",      "verse_en": "Coopérez dans la piété et la droiture.",              "verse_ref": "Coran 5:2",    "status": "conception" },
+    "braver":    { "name": "Be Braver",    "dim": "Volonté / Courage",        "tool": "Volonté humaine",        "currency_name": "Crédit de volonté",                  "verse_en": "Ne soyez ni faibles ni tristes.",                      "verse_ref": "Coran 3:139",  "status": "concept" },
+    "wiser":     { "name": "Be Wiser",     "dim": "Sagesse / Discernement",   "tool": "Sagesse humaine",        "currency_name": "Crédit de sagesse",                  "verse_en": "À qui la sagesse est donnée, beaucoup de bien lui est donné.","verse_ref": "Coran 2:269","status": "concept" },
+    "fairer":    { "name": "Be Fairer",    "dim": "Justice / Équité",         "tool": "Sens de la justice",     "currency_name": "Crédit de justice / équité",         "verse_en": "Soyez justes : c'est plus proche de la piété.",       "verse_ref": "Coran 5:8",    "status": "concept" },
+    "freer":     { "name": "Be Freer",     "dim": "Liberté intérieure",       "tool": "Libre arbitre humain",   "currency_name": "Crédit de liberté",                  "verse_en": "Nulle contrainte en religion.",                       "verse_ref": "Coran 2:256",  "status": "concept" },
+    "grateful":  { "name": "Be Grateful",  "dim": "Gratitude",                "tool": "Gratitude humaine",      "currency_name": "Crédit de gratitude",                "verse_en": "Si vous êtes reconnaissants, J'augmenterai certainement Mes bienfaits.","verse_ref": "Coran 14:7","status": "concept" }
+  },
+  "status_labels": {
+    "operational": "opérationnel",
+    "building": "en construction",
+    "design": "conception",
+    "concept": "concept"
+  },
+  "projects_page": {
+    "chip": "10 projets",
+    "title": "Tous les projets.",
+    "body": "Chaque projet est une porte d'entrée vers le même écosystème. Choisissez celui qui vous parle.",
+    "compare_title": "Comparer côte à côte",
+    "table": {
+      "num": "#",
+      "project": "Projet",
+      "dimension": "Dimension",
+      "currency": "Monnaie",
+      "verse": "Verset",
+      "selfai": "SelfAI",
+      "status": "Statut"
+    }
+  },
+  "books_page": {
+    "chip": "30 livres",
+    "title": "Les 30 livres.",
+    "body": "Trois livres par projet — un pour chaque niveau du parcours.",
+    "by_project": "Parcourir par projet",
+    "by_journey": "Parcourir par parcours",
+    "card_open": "Ouvrir"
+  }
+}

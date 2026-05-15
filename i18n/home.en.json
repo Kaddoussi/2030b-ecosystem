@@ -1,0 +1,94 @@
+{
+  "home": {
+    "title": "2030B Ecosystem — A complete human by 2030",
+    "hero": {
+      "chip": "10 projects · 30 books · 10 currencies",
+      "headline_1": "A complete human",
+      "headline_2": "by 2030.",
+      "body": "The 2030B Ecosystem is a long-term educational and innovation platform. Ten projects — one for each dimension of being human — each with its own books, tools, currency and SelfAI module. Built by Maher as servant, not repairer.",
+      "cta_primary": "Start here",
+      "cta_secondary": "Tour the ecosystem",
+      "stat_projects": "Projects",
+      "stat_books": "Books",
+      "stat_currencies": "Currencies"
+    },
+    "stats_numbers": {
+      "projects": 10,
+      "books": 30,
+      "currencies": 10
+    },
+    "equation": {
+      "kicker": "The 2030B equation",
+      "smart": "Smart",
+      "honest": "Honest",
+      "healthy": "Healthy",
+      "creative": "Creative",
+      "kind": "Kind",
+      "brave": "Brave",
+      "wise": "Wise",
+      "fair": "Fair",
+      "free": "Free",
+      "grateful": "Grateful"
+    },
+    "projects_section": {
+      "chip": "10 Projects",
+      "title": "One project for each dimension of being human.",
+      "body": "Every project carries the same DNA: a tool (not a mandate), a Quranic anchor, a four-level progression, daily exercises, a SelfAI module, and a complementary currency.",
+      "cta": "Compare all 10 projects"
+    },
+    "principles_section": {
+      "chip": "7 Principles",
+      "title": "Servants, not repairers.",
+      "body": "The 2030B Ecosystem operates on seven non-negotiable principles. They protect the dignity of the people we build with — and the integrity of what we build.",
+      "cta": "Read all seven",
+      "list": [
+        { "n": "01", "title": "Servant, not repairer",  "body": "Humans are not broken; we offer tools to grow." },
+        { "n": "02", "title": "No judgment",            "body": "Every level of progress is welcome." },
+        { "n": "03", "title": "Systems over people",    "body": "Fix processes, not personalities." },
+        { "n": "04", "title": "Inherent capacity",      "body": "Every human already carries the gift." },
+        { "n": "05", "title": "Tools, not mandates",    "body": "Use, change, or ignore — your choice." },
+        { "n": "06", "title": "Respectful language",    "body": "Words shape who we believe we are." },
+        { "n": "07", "title": "God first, then human",  "body": "Decisions are made with humility." }
+      ]
+    },
+    "currencies_section": {
+      "chip": "10 Currencies",
+      "title": "Credits that grow with you.",
+      "body": "Each project mints its own credit — a quiet way to measure practice, contribution and reciprocity.",
+      "cta": "Currency reference"
+    },
+    "journeys_section": {
+      "chip": "6 Journeys",
+      "title": "Pick your way in.",
+      "body": "Whether you read, learn, build, teach, partner or contribute — there's a clear next step for you.",
+      "cards": {
+        "reader_t": "Reader",          "reader_d": "Curious mind, weekend reader, 1-2 books a year.",
+        "learner_t": "Learner",        "learner_d": "Daily exercises with the SelfAI of one project.",
+        "builder_t": "Builder",        "builder_d": "Ship a module, tool or web-book chapter.",
+        "educator_t": "Educator",      "educator_d": "Teach a project to your students or cohort.",
+        "partner_t": "Partner",        "partner_d": "Pilot 2030B with an organization or community.",
+        "contributor_t": "Contributor","contributor_d": "Translate, code, mentor, edit, design."
+      }
+    },
+    "roadmap_section": {
+      "chip": "2025 → 2030",
+      "title": "A six-year roadmap.",
+      "body": "One project lands per year. By 2030 the full ecosystem stands.",
+      "years": {
+        "2025_t": "Be Smarter",      "2025_s": "● operational",
+        "2026_t": "Be Honester",     "2026_s": "● building",
+        "2027_t": "Be Healthier",    "2027_s": "",
+        "2028_t": "Be Creater",      "2028_s": "",
+        "2029_t": "Be Kinder",       "2029_s": "",
+        "2030_t": "Full ecosystem",  "2030_s": ""
+      },
+      "cta": "See the full roadmap"
+    },
+    "cta_section": {
+      "title": "Walk the first 5 minutes with us.",
+      "body": "Pick a journey, get one tiny daily practice, and decide if 2030B feels like home.",
+      "cta_primary": "Start here",
+      "cta_secondary": "Join a journey"
+    }
+  }
+}

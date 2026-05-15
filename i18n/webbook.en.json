@@ -1,0 +1,73 @@
+{
+  "webbook": {
+    "title_suffix": "WebBook · 2030B Ecosystem",
+    "hero": {
+      "chip": "Live WebBook",
+      "subtitle": "A multilingual, accessible, evolving edition of the {project} books.",
+      "open_reader": "Open the reader",
+      "back_to_project": "Back to project"
+    },
+    "aside": {
+      "now_reading": "Now reading",
+      "volumes": "3 volumes · 1 ecosystem project",
+      "version": "v1 · WebBook",
+      "exit": "Exit reader",
+      "contents": "Contents",
+      "mode": "Reading mode",
+      "modes": { "night": "Night", "sepia": "Sepia", "day": "Day" },
+      "companion_title": "{project} Companion",
+      "companion_hint": "“Explain this chapter.” · “Give me a practice.” · “Map it to my life.”",
+      "companion_open": "Open companion",
+      "bookmark": "Bookmark",
+      "translate": "Translate",
+      "listen": "Listen",
+      "share": "Share"
+    },
+    "books_section": {
+      "chip": "Three books, one project",
+      "title": "Book details",
+      "body": "Each {project} book is part of the WebBook. Read a sample, then decide if you want the full edition.",
+      "what_inside": "What's inside",
+      "who_for": "Who it's for",
+      "you_get": "What you get",
+      "tier_label": "Tier",
+      "price_label": "USDT",
+      "cta_sample": "Read sample",
+      "cta_get": "Get this book"
+    },
+    "details": {
+      "chapters": "12 chapters",
+      "audio": "Audio narration",
+      "languages": "8 languages",
+      "exercises": "Daily exercises",
+      "selfai": "SelfAI companion"
+    },
+    "bundle_section": {
+      "chip": "Bundles",
+      "title": "Or get all three at once.",
+      "body": "Buying the three {project} books together is the most common path. You also get earlier access to the SelfAI companion.",
+      "tier_one": "1 book",
+      "tier_two": "2 books",
+      "tier_three": "3 books",
+      "tier_one_price": "30 USDT",
+      "tier_two_price": "50 USDT",
+      "tier_three_price": "75 USDT",
+      "tier_three_badge": "Most chosen",
+      "cta": "Pay with Binance Pay"
+    },
+    "promise_section": {
+      "title": "A WebBook, not a PDF.",
+      "lines": {
+        "versioned": "Every release is dated and signed.",
+        "multilingual": "Translations live in JSON — community-editable.",
+        "accessible": "Keyboard, screen-reader, dyslexia-friendly fonts.",
+        "citations": "Every claim is sourced; you can audit the change log.",
+        "selfai": "Ask the book questions. It remembers where you left off."
+      }
+    },
+    "disclosure": {
+      "title": "Honest note",
+      "body": "Server-side payment verification is not yet wired in this static build. Clicking Pay opens the Binance Pay deep-link with the correct note; your access will be activated manually after we confirm the on-chain payment."
+    }
+  }
+}

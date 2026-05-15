@@ -1,0 +1,73 @@
+{
+  "webbook": {
+    "title_suffix": "WebBook · Écosystème 2030B",
+    "hero": {
+      "chip": "WebBook vivant",
+      "subtitle": "Une édition multilingue, accessible et évolutive des livres {project}.",
+      "open_reader": "Ouvrir le lecteur",
+      "back_to_project": "Retour au projet"
+    },
+    "aside": {
+      "now_reading": "Lecture en cours",
+      "volumes": "3 volumes · 1 projet",
+      "version": "v1 · WebBook",
+      "exit": "Quitter le lecteur",
+      "contents": "Contenu",
+      "mode": "Mode de lecture",
+      "modes": { "night": "Nuit", "sepia": "Sépia", "day": "Jour" },
+      "companion_title": "Compagnon {project}",
+      "companion_hint": "« Explique ce chapitre. » · « Donne-moi une pratique. » · « Relie-le à ma vie. »",
+      "companion_open": "Ouvrir le compagnon",
+      "bookmark": "Marquer",
+      "translate": "Traduire",
+      "listen": "Écouter",
+      "share": "Partager"
+    },
+    "books_section": {
+      "chip": "Trois livres, un projet",
+      "title": "Détails des livres",
+      "body": "Chaque livre de {project} fait partie du WebBook. Lisez un extrait, puis décidez si vous voulez l'édition complète.",
+      "what_inside": "Ce qu'il contient",
+      "who_for": "Pour qui",
+      "you_get": "Ce que vous obtenez",
+      "tier_label": "Palier",
+      "price_label": "USDT",
+      "cta_sample": "Lire un extrait",
+      "cta_get": "Obtenir ce livre"
+    },
+    "details": {
+      "chapters": "12 chapitres",
+      "audio": "Narration audio",
+      "languages": "8 langues",
+      "exercises": "Exercices quotidiens",
+      "selfai": "Compagnon SelfAI"
+    },
+    "bundle_section": {
+      "chip": "Bundles",
+      "title": "Ou prenez les trois ensemble.",
+      "body": "Acheter les trois livres {project} ensemble est le chemin le plus fréquent. Vous obtenez aussi un accès anticipé au compagnon SelfAI.",
+      "tier_one": "1 livre",
+      "tier_two": "2 livres",
+      "tier_three": "3 livres",
+      "tier_one_price": "30 USDT",
+      "tier_two_price": "50 USDT",
+      "tier_three_price": "75 USDT",
+      "tier_three_badge": "Le plus choisi",
+      "cta": "Payer avec Binance Pay"
+    },
+    "promise_section": {
+      "title": "Un WebBook, pas un PDF.",
+      "lines": {
+        "versioned": "Chaque version est datée et signée.",
+        "multilingual": "Les traductions vivent en JSON — éditables par la communauté.",
+        "accessible": "Clavier, lecteur d'écran, polices adaptées à la dyslexie.",
+        "citations": "Chaque affirmation est sourcée ; le journal des changements est auditable.",
+        "selfai": "Posez vos questions au livre. Il se souvient d'où vous vous êtes arrêté."
+      }
+    },
+    "disclosure": {
+      "title": "Note honnête",
+      "body": "La vérification du paiement côté serveur n'est pas encore branchée dans cette version statique. Cliquer sur « Payer » ouvre le lien Binance Pay avec la bonne note ; votre accès sera activé manuellement après confirmation du paiement on-chain."
+    }
+  }
+}

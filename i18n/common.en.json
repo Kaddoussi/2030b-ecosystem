@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "language": "English",
+    "dir": "ltr",
+    "version": 1
+  },
+  "brand": {
+    "name": "2030B Ecosystem",
+    "tagline": "A complete human by 2030.",
+    "description": "A long-term educational and innovation ecosystem of 10 projects, 30 books and 10 currencies — one for each dimension of a complete human."
+  },
+  "nav": {
+    "home": "Home",
+    "join": "Join us",
+    "language": "Language",
+    "account": "Account",
+    "theme_toggle": "Toggle theme",
+    "menu": "Menu",
+    "newsletter_placeholder": "you@domain.com",
+    "newsletter_button": "Subscribe",
+    "newsletter_hint": "Monthly field notes from the 10 projects. No noise.",
+    "footer_copyright": "© 2026 2030B Ecosystem · Founded by Maher · Open ideas, kind tools."
+  },
+  "footer": {
+    "ecosystem": "Ecosystem",
+    "projects": "Projects",
+    "build_with_us": "Build with us",
+    "resources": "Resources",
+    "links": {
+      "overview": "Overview",
+      "vision": "Vision",
+      "principles": "Principles",
+      "map": "Map",
+      "roadmap": "Roadmap",
+      "all_projects": "All 10 projects",
+      "books_30": "The 30 Books",
+      "webbooks": "WebBooks",
+      "journeys": "Journeys",
+      "programs": "Programs",
+      "community": "Community",
+      "library": "Library",
+      "glossary": "Glossary",
+      "faqs": "FAQs",
+      "news": "News",
+      "about": "About Maher",
+      "contact": "Contact"
+    }
+  },
+  "mega": {
+    "ecosystem": {
+      "title": "Ecosystem",
+      "start": "Start",
+      "foundations": "Foundations",
+      "promo_tag": "Equation",
+      "promo_title": "Complete Human = ∑(10 dimensions)",
+      "promo_body": "Smart + Honest + Healthy + Creative + Kind + Brave + Wise + Fair + Free + Grateful.",
+      "items": {
+        "home_t": "Home",            "home_d": "Welcome to 2030B.",
+        "start_t": "Start Here",     "start_d": "Your 5-minute orientation.",
+        "overview_t": "Overview",    "overview_d": "The whole ecosystem at a glance.",
+        "vision_t": "Vision",        "vision_d": "A complete human by 2030.",
+        "principles_t": "Principles","principles_d": "7 servant-not-repairer principles.",
+        "map_t": "Map",              "map_d": "10 dimensions, 10 tokens, one map.",
+        "roadmap_t": "Roadmap",      "roadmap_d": "2025 → 2030 timeline."
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "building": "Operational & building",
+      "design": "In design (10-project edition)",
+      "index": "Index",
+      "promo_tag": "Featured",
+      "promo_title": "Be Smarter — operational",
+      "promo_body": "CTC training credits. Daily reasoning exercises. SelfAI-S in production.",
+      "items": {
+        "all_t": "All 10 projects", "all_d": "Grid view + comparison table.",
+        "cur_t": "10 Currencies",   "cur_d": "CTC, TIC, VTC, INC, SCC, …"
+      }
+    },
+    "books": {
+      "title": "Books",
+      "all": "The 30 Books",
+      "webbooks": "WebBooks",
+      "promo_tag": "Living",
+      "promo_title": "WebBooks technology",
+      "promo_body": "Books as software. Versioned, cited, multilingual, accessible by design.",
+      "items": {
+        "all_t": "All books",       "all_d": "Browse the full library.",
+        "by_proj_t": "By project",  "by_proj_d": "Books for each of the 10.",
+        "by_journey_t": "By journey","by_journey_d": "Reader / Builder / Educator.",
+        "sample_t": "Sample chapter","sample_d": "Read the opener of Book 1.",
+        "wb_home_t": "WebBooks home","wb_home_d": "Living, evolving books.",
+        "wb_auth_t": "For authors", "wb_auth_d": "Write once, update forever.",
+        "wb_read_t": "For readers", "wb_read_d": "A new way to read deeply.",
+        "wb_org_t": "For organizations","wb_org_d": "Knowledge bases that learn."
+      }
+    },
+    "learn": {
+      "title": "Learn",
+      "journeys": "Journeys",
+      "programs": "Programs",
+      "library_tools": "Library & tools",
+      "promo_tag": "Cohort",
+      "promo_title": "Spring Learning cohort",
+      "promo_body": "12 weeks · 5 dimensions · 1 small group · 0 noise.",
+      "items": {
+        "j_reader_t": "Reader",       "j_reader_d": "For curious minds.",
+        "j_learner_t": "Learner",     "j_learner_d": "Daily exercises + SelfAI.",
+        "j_builder_t": "Builder",     "j_builder_d": "Build a project module.",
+        "j_educator_t": "Educator",   "j_educator_d": "Teach with the curriculum.",
+        "j_partner_t": "Partner",     "j_partner_d": "Bring 2030B to your org.",
+        "j_contributor_t": "Contributor","j_contributor_d": "Translate, code, mentor.",
+        "p_learning_t": "Learning",   "p_learning_d": "12-week guided journey.",
+        "p_builder_t": "Builder",     "p_builder_d": "Ship a module in 90 days.",
+        "p_educator_t": "Educator",   "p_educator_d": "Cohort-based teacher track.",
+        "p_partner_t": "Partner",     "p_partner_d": "Pilot with your team.",
+        "library_t": "Library",       "library_d": "Curated reading & viewing.",
+        "glossary_t": "Glossary",     "glossary_d": "Key terms, defined plainly.",
+        "faqs_t": "FAQs",             "faqs_d": "What everyone asks first.",
+        "news_t": "News",             "news_d": "Field notes & releases."
+      }
+    },
+    "community": {
+      "title": "Community",
+      "people": "People",
+      "about": "About & contact",
+      "build": "Build & ship",
+      "promo_tag": "Open",
+      "promo_title": "Servants, not repairers",
+      "promo_body": "We build tools. Humans choose to use them, change them, or ignore them.",
+      "items": {
+        "home_t": "Community home", "home_d": "Who is building this with us.",
+        "disc_t": "Discussions",    "disc_d": "Open forums per project.",
+        "evt_t": "Events",          "evt_d": "Cohorts, talks, retreats.",
+        "contrib_t": "Contributors","contrib_d": "Honour the people who help.",
+        "maher_t": "About Maher",   "maher_d": "Author · founder · developer.",
+        "contact_t": "Contact",     "contact_d": "Reach the right person fast.",
+        "join_t": "Join",           "join_d": "Pick the journey that fits you.",
+        "news_t": "Newsletter",     "news_d": "Monthly. No noise.",
+        "heros_t": "Heroes library","heros_d": "12 animated hero variants.",
+        "sect_t": "Sections library","sect_d": "28 ready sections.",
+        "docs_t": "Documentation",  "docs_d": "Reuse the kit for new sites.",
+        "blocks_t": "Blocks library","blocks_d": "Every block in one page."
+      }
+    }
+  },
+  "language_drawer": {
+    "title": "Choose your language",
+    "subtitle": "The site reloads its text from JSON files. Your choice is remembered on this device.",
+    "default_badge": "Default",
+    "save": "Save language"
+  },
+  "common": {
+    "loading": "Loading…",
+    "read_more": "Read more",
+    "learn_more": "Learn more",
+    "view_all": "View all",
+    "close": "Close",
+    "open": "Open",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "projects": {
+    "smarter":   { "name": "Be Smarter",   "dim": "Mind / Reason",            "tool": "Human Minds",          "currency_name": "Cognition / Training Credit",   "verse_en": "Do they not reason?",                                 "verse_ref": "Qur’an 36:68",  "status": "operational" },
+    "honester":  { "name": "Be Honester",  "dim": "Heart / Conscience",       "tool": "Human Consciences",    "currency_name": "Truth / Integrity Credit",      "verse_en": "And be with the truthful.",                           "verse_ref": "Qur’an 9:119",  "status": "building" },
+    "healthier": { "name": "Be Healthier", "dim": "Body / Vitality",          "tool": "Human Bodies",         "currency_name": "Vitality / Health Credit",      "verse_en": "And do not waste.",                                   "verse_ref": "Qur’an 7:31",   "status": "design" },
+    "creater":   { "name": "Be Creater",   "dim": "Imagination / Innovation", "tool": "Human Imagination",    "currency_name": "Imagination / Innovation Credit","verse_en": "Who perfected everything He created.",                "verse_ref": "Qur’an 32:7",   "status": "design" },
+    "kinder":    { "name": "Be Kinder",    "dim": "Spirit / Mercy",           "tool": "Human Spirits",        "currency_name": "Spirit / Compassion Credit",    "verse_en": "Cooperate in righteousness and piety.",                "verse_ref": "Qur’an 5:2",    "status": "design" },
+    "braver":    { "name": "Be Braver",    "dim": "Will / Courage",           "tool": "Human Will-power",     "currency_name": "Will-Power Credit",             "verse_en": "Do not be weak nor sad.",                              "verse_ref": "Qur’an 3:139",  "status": "concept" },
+    "wiser":     { "name": "Be Wiser",     "dim": "Wisdom / Discernment",     "tool": "Human Wisdom",         "currency_name": "Wisdom / Discernment Credit",   "verse_en": "Whoever is given wisdom has been given much good.",     "verse_ref": "Qur’an 2:269",  "status": "concept" },
+    "fairer":    { "name": "Be Fairer",    "dim": "Justice / Equity",         "tool": "Human Sense of Justice","currency_name": "Justice / Equity Credit",      "verse_en": "Be just; that is closer to piety.",                    "verse_ref": "Qur’an 5:8",    "status": "concept" },
+    "freer":     { "name": "Be Freer",     "dim": "Inner Freedom / Liberty",  "tool": "Human Free Will",      "currency_name": "Freedom / Liberty Credit",      "verse_en": "There is no compulsion in religion.",                  "verse_ref": "Qur’an 2:256",  "status": "concept" },
+    "grateful":  { "name": "Be Grateful",  "dim": "Gratitude / Thankfulness", "tool": "Human Gratitude",      "currency_name": "Gratitude Credit",              "verse_en": "If you are grateful, I will surely increase you.",     "verse_ref": "Qur’an 14:7",   "status": "concept" }
+  },
+  "status_labels": {
+    "operational": "operational",
+    "building": "building",
+    "design": "design",
+    "concept": "concept"
+  },
+  "projects_page": {
+    "chip": "10 Projects",
+    "title": "All projects.",
+    "body": "Each project is an entry point to the same ecosystem. Pick the one that resonates.",
+    "compare_title": "Compare side by side",
+    "table": {
+      "num": "#",
+      "project": "Project",
+      "dimension": "Dimension",
+      "currency": "Currency",
+      "verse": "Verse",
+      "selfai": "SelfAI",
+      "status": "Status"
+    }
+  },
+  "books_page": {
+    "chip": "30 Books",
+    "title": "The 30 books.",
+    "body": "Three books per project — one for each level of the journey.",
+    "by_project": "Browse by project",
+    "by_journey": "Browse by journey",
+    "card_open": "Open"
+  }
+}

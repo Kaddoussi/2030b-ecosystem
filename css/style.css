@@ -97,13 +97,13 @@ body {
 
 /* ---------- Glass cards ---------- */
 .glass {
-  background: rgba(255,255,255, 0.95);
+  background: rgba(255,255,255,0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(15,23,42,0.06);
 }
 .dark .glass {
-  background: rgba(15,23,42, 0.95);
+  background: rgba(15,23,42,0.5);
   border: 1px solid rgba(148,163,184,0.12);
 }
 
@@ -188,6 +188,12 @@ body {
 /* ---------- Reveal (legacy) ---------- */
 [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Safety net: if the IntersectionObserver fails or the element is never reached
+   for any reason (JS error, very tall page, no-JS), still show the content. */
+html.no-js [data-reveal],
+html.no-js [data-rv] { opacity: 1 !important; transform: none !important; }
+[data-reveal].force-visible,
+[data-rv].force-visible { opacity: 1 !important; transform: none !important; }
 
 .stat-num { font-variant-numeric: tabular-nums; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -196,6 +202,21 @@ body {
 /* ---------- Mega-menu polish ---------- */
 .mega-panel-enter { animation: megaIn .22s ease-out both; transform-origin: top center; }
 @keyframes megaIn { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* Mega-menu panels: nearly solid (0.95) instead of transparent glass so the
+   text behind the page is no longer bleeding through and confusing readers. */
+[data-mega-panel] .glass {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.dark [data-mega-panel] .glass {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+/* The nav bar itself stays glassy (translucent), but the mega-menu panel that
+   drops down is now solid. */
 
 /* Focus rings (a11y) */
 :where(button, a, input, textarea, select, summary):focus-visible {
@@ -304,6 +325,10 @@ body {
 [data-rv="zoom"]  { transform: scale(.95); }
 [data-rv="rotate"]{ transform: rotate(-3deg) translateY(20px); }
 [data-rv].rv-in { opacity: 1; transform: none; }
+/* Safety net: if the page is loaded with the print stylesheet, with reduced
+   motion, or the observer fails to attach within ~3s, the auto-reveal in
+   js/main.js will add `.rv-ready` on <html> which forces everything visible. */
+html.rv-ready [data-rv]:not(.rv-in) { opacity: 1 !important; transform: none !important; }
 
 .stagger > *:nth-child(1){transition-delay:.05s}
 .stagger > *:nth-child(2){transition-delay:.12s}

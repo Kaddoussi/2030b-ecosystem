@@ -1,0 +1,24 @@
+{
+  "books_page": {
+    "title": "Les 30 livres · Écosystème 2030B",
+    "hero": {
+      "chip": "30 livres",
+      "title": "La bibliothèque des 30 livres.",
+      "body": "Trois livres par projet, dix projets. Chaque livre est la porte d'une dimension de l'humain."
+    },
+    "by_project": { "title": "Parcourir par projet" },
+    "by_journey": {
+      "title": "Parcourir par parcours",
+      "body": "Un ordre de lecture façonné par votre situation.",
+      "cards": {
+        "reader_t": "Lecteur",         "reader_d": "Livres 01, 04, 13, 19, 28 — cinq portes pour cinq dimensions.",
+        "learner_t": "Apprenant",      "learner_d": "Choisissez les trois livres d'un projet + le module SelfAI.",
+        "builder_t": "Bâtisseur",      "builder_d": "Livres 02, 11, 23 — orientés faire-et-livrer.",
+        "educator_t": "Éducateur",     "educator_d": "Livres 03, 14, 21 — enseigner avec miséricorde et profondeur.",
+        "partner_t": "Partenaire",     "partner_d": "Livres 09, 24, 27 — institutions, justice, liberté.",
+        "contributor_t": "Contributeur","contributor_d": "Livres 12, 18, 29 — processus, courage, générosité."
+      }
+    },
+    "card": { "book_label": "Livre" }
+  }
+}

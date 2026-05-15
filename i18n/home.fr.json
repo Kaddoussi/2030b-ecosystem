@@ -1,0 +1,90 @@
+{
+  "home": {
+    "title": "Écosystème 2030B — Un humain complet d'ici 2030",
+    "hero": {
+      "chip": "10 projets · 30 livres · 10 monnaies",
+      "headline_1": "Un humain complet",
+      "headline_2": "d'ici 2030.",
+      "body": "L'Écosystème 2030B est une plateforme éducative et d'innovation à long terme. Dix projets — un pour chaque dimension de l'humain — chacun avec ses livres, ses outils, sa monnaie et son module SelfAI. Construit par Maher comme serviteur, pas réparateur.",
+      "cta_primary": "Commencer ici",
+      "cta_secondary": "Explorer l'écosystème",
+      "stat_projects": "Projets",
+      "stat_books": "Livres",
+      "stat_currencies": "Monnaies"
+    },
+    "stats_numbers": { "projects": 10, "books": 30, "currencies": 10 },
+    "equation": {
+      "kicker": "L'équation 2030B",
+      "smart": "Intelligent",
+      "honest": "Honnête",
+      "healthy": "Sain",
+      "creative": "Créatif",
+      "kind": "Bienveillant",
+      "brave": "Courageux",
+      "wise": "Sage",
+      "fair": "Juste",
+      "free": "Libre",
+      "grateful": "Reconnaissant"
+    },
+    "projects_section": {
+      "chip": "10 projets",
+      "title": "Un projet pour chaque dimension de l'humain.",
+      "body": "Chaque projet porte le même ADN : un outil (pas un mandat), une ancre coranique, une progression à quatre niveaux, des exercices quotidiens, un module SelfAI et une monnaie complémentaire.",
+      "cta": "Comparer les 10 projets"
+    },
+    "principles_section": {
+      "chip": "7 principes",
+      "title": "Serviteurs, pas réparateurs.",
+      "body": "L'Écosystème 2030B fonctionne sur sept principes non négociables. Ils protègent la dignité des personnes avec qui nous construisons — et l'intégrité de ce que nous construisons.",
+      "cta": "Lire les sept",
+      "list": [
+        { "n": "01", "title": "Serviteur, pas réparateur","body": "Les humains ne sont pas cassés ; nous offrons des outils pour grandir." },
+        { "n": "02", "title": "Sans jugement",            "body": "Chaque niveau de progression est bienvenu." },
+        { "n": "03", "title": "Systèmes plutôt qu'individus","body": "Réparer les processus, pas les personnalités." },
+        { "n": "04", "title": "Capacité inhérente",       "body": "Chaque humain porte déjà le don." },
+        { "n": "05", "title": "Outils, pas mandats",      "body": "Utiliser, modifier, ignorer — votre choix." },
+        { "n": "06", "title": "Langage respectueux",      "body": "Les mots façonnent qui nous croyons être." },
+        { "n": "07", "title": "Dieu d'abord, puis l'humain","body": "Les décisions sont prises avec humilité." }
+      ]
+    },
+    "currencies_section": {
+      "chip": "10 monnaies",
+      "title": "Des crédits qui grandissent avec vous.",
+      "body": "Chaque projet frappe son propre crédit — une manière discrète de mesurer la pratique, la contribution et la réciprocité.",
+      "cta": "Référence des monnaies"
+    },
+    "journeys_section": {
+      "chip": "6 parcours",
+      "title": "Choisissez votre entrée.",
+      "body": "Que vous lisiez, appreniez, construisiez, enseigniez, partenariez ou contribuiez — il y a une prochaine étape claire pour vous.",
+      "cards": {
+        "reader_t": "Lecteur",         "reader_d": "Esprit curieux, lecteur du week-end, 1 à 2 livres par an.",
+        "learner_t": "Apprenant",      "learner_d": "Exercices quotidiens avec le SelfAI d'un projet.",
+        "builder_t": "Bâtisseur",      "builder_d": "Livrer un module, un outil ou un chapitre de WebBook.",
+        "educator_t": "Éducateur",     "educator_d": "Enseigner un projet à vos étudiants ou cohorte.",
+        "partner_t": "Partenaire",     "partner_d": "Piloter 2030B avec une organisation ou communauté.",
+        "contributor_t": "Contributeur","contributor_d": "Traduire, coder, accompagner, éditer, concevoir."
+      }
+    },
+    "roadmap_section": {
+      "chip": "2025 → 2030",
+      "title": "Une feuille de route de six ans.",
+      "body": "Un projet par an. D'ici 2030, l'écosystème complet est debout.",
+      "years": {
+        "2025_t": "Be Smarter",       "2025_s": "● opérationnel",
+        "2026_t": "Be Honester",      "2026_s": "● en construction",
+        "2027_t": "Be Healthier",     "2027_s": "",
+        "2028_t": "Be Creater",       "2028_s": "",
+        "2029_t": "Be Kinder",        "2029_s": "",
+        "2030_t": "Écosystème complet","2030_s": ""
+      },
+      "cta": "Voir la feuille de route complète"
+    },
+    "cta_section": {
+      "title": "Faites les 5 premières minutes avec nous.",
+      "body": "Choisissez un parcours, prenez une petite pratique quotidienne, et décidez si 2030B vous semble familier.",
+      "cta_primary": "Commencer ici",
+      "cta_secondary": "Rejoindre un parcours"
+    }
+  }
+}

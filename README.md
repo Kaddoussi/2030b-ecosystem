@@ -1,227 +1,240 @@
-# 2030B Ecosystem — Static website
+# 2030B Ecosystem — Static Site
 
-A long-term educational and innovation ecosystem of **10 projects, 30 books and 10 currencies** —
-one project for each dimension of being human. Founded by **Maher**.
-
-This site is a static, frontend-only build (HTML + Tailwind CDN + small JS modules) that converts the
-prior W5D scaffold into the full 2030B Ecosystem experience: home variants, ecosystem overview,
-10 individual project pages, currencies, books, journeys, programs, WebBooks technology,
-community, resources, about, contact and join.
+A long-term educational and innovation platform: **10 projects · 30 books · 10 currencies**, one for each dimension of a complete human.
 
 ---
 
-## 1 · Currently completed features
+## Phase 3 — i18n, Book CTAs, Per-project WebBook Reader (current state)
 
-### Branding & SVG assets
-- **Master 2030B SVG logo** (10-petal mandala + “2030B” core) — `js/logos.js → master() / wordmark()`.
-- **10 project SVG logos** with unique glyphs and brand-color gradients
-  (Smarter, Honester, Healthier, Creater, Kinder, Braver, Wiser, Fairer, Freer, Grateful).
-- **10 currency SVG icons** (CTC, TIC, VTC, INC, SCC, WPC, WDC, JEC, FLC, GRC) rendered as coin-style tokens.
-- Auto-rendering via `data-b30-logo`, `data-b30-project="slug"`, `data-b30-currency="SYM"` attributes.
+This document tracks the Phase 3 work. Phases 1–2 are summarised at the bottom.
 
-### Mega-menu & navigation (full 2030B hierarchy)
-- 5 top-level sections that fan out the 12-section spec:
-  **Ecosystem · Projects · Books · Learn · Community**.
-- Hover bridge fix (transparent `pt-3` instead of `mt-3`) + 120 ms close-delay → no
-  cursor-leaves-bug.
-- Keyboard a11y: ARIA `aria-expanded`, focus-within open, Escape closes, click-outside closes.
-- Mobile accordion (full hierarchy) auto-closes on link tap.
+### ✅ Completed in Phase 3
 
-### Shared shell
-- Single header + footer rendered via `js/shell.js` from `<div data-shell></div>` placeholders.
-- `<body data-prefix="">` (root pages) or `data-prefix="../"` (under `/pages/`) drives correct relative URLs.
-- 6-column footer (Brand · Ecosystem · Projects · Build with us · Resources · social row).
+1. **Hidden-content fix** (the `[data-rv]{opacity:0}` trap)
+   - **CSS safety net** (`css/style.css`):
+     ```css
+     html.rv-ready [data-rv]:not(.rv-in) { opacity: 1 !important; }
+     html.no-js [data-reveal], html.no-js [data-rv] { opacity: 1 !important; }
+     .force-visible { opacity: 1 !important; transform: none !important; }
+     ```
+   - **JS safety net** (`js/main.js`):
+     - Reveal observer wrapped in `observeRv(scope)`; exposed as `window.B30Reveal.observe(scope)`.
+     - `MutationObserver` re-observes any dynamically injected `[data-rv]`.
+     - `setTimeout(() => document.documentElement.classList.add('rv-ready'), 3500)` final fallback.
+   - **Renderer hooks**: both `project-page.js` and `webbook-page.js` call `B30Reveal.observe(root)` after each `innerHTML` injection.
 
-### Theme / interactivity
-- Light / dark mode toggle, persisted in `localStorage['b30-theme']`, defaulting to dark.
-- Reveal-on-scroll (`data-rv="up|down|left|right|zoom|rotate"`), staggered children, counters.
-- Tabs, FAQ accordion, copy-to-clipboard, spotlight cursor follow.
-- Animation library: aurora, conic-spin, stars, mesh-bg, beam, noise, tilt, shine, gradient-shift,
-  marquee (X & Y), bounce, breath, pulse-ring, float-y, plus per-project gradient text utilities.
+2. **Mega-menu opacity** — `[data-mega-panel] .glass` is now `rgba(...,0.95)` instead of glass-transparent:
+   ```css
+   [data-mega-panel] .glass {
+     background: rgba(255,255,255,0.95) !important;
+     backdrop-filter: blur(18px) saturate(1.1);
+   }
+   .dark [data-mega-panel] .glass { background: rgba(15,23,42,0.95) !important; }
+   ```
 
-### Pages (32 HTML files)
+3. **i18n engine** — `js/i18n.js` (10.7 KB), full public API:
+   ```js
+   window.B30I18n = {
+     LANGS,                                 // 8 supported languages
+     getLang(), setLang(code), onChange(fn),
+     t(key, vars), loadBundles(names),
+     apply(scope), formatNumber(n),
+     ready                                  // Promise
+   };
+   ```
+   - **Bundle pattern**: `i18n/<bundle>.<lang>.json` — bundles = `common`, `home`, `project`, `books`, `webbook`.
+   - **8 languages** registered: `en` (default), `ar` (RTL), `fr`, `es`, `de`, `tr`, `id`, `ur`.
+     - Currently translated: **en, ar, fr** (15 JSON files).
+     - The other 5 fall back to English until their JSON files are added.
+   - **IndexedDB cache** (db `b30-i18n`, store `bundles`) — instant boot on repeat visits.
+   - **Cache-first + network-refresh-in-background** pattern.
+   - **HTML attributes**:
+     ```html
+     <span data-i18n="home.hero.title"></span>
+     <input data-i18n-attr="placeholder:forms.email" />
+     <span data-i18n-html="home.hero.body_html"></span>
+     <span data-i18n-num="stats.projects"></span>     <!-- Intl.NumberFormat -->
+     ```
+   - **`{var}` interpolation** in JSON strings.
+   - **Auto-load via** `<body data-i18n-bundles="home common">`.
+   - **`<html lang>` + `<html dir>`** auto-set; RTL handled correctly.
 
-| # | Path | Purpose |
-|---|------|---------|
-| 1 | `index.html` | Hero · 10-project mandala · principles · currencies · journeys · roadmap · CTA |
-| 2 | `home-2.html` | Practice-led variant (daily-7-min framing) |
-| 3 | `home-3.html` | Manifesto / editorial variant |
-| 4 | `pages/start-here.html` | 5-minute orientation |
-| 5 | `pages/ecosystem.html` | Overview + comparison table + currencies grid |
-| 6 | `pages/vision.html` | Vision · diseases addressed · 4-level progression · equation |
-| 7 | `pages/principles.html` | The 7 principles |
-| 8 | `pages/map.html` | Radial mandala map of the 10 projects |
-| 9 | `pages/roadmap.html` | 2025 → 2030 timeline |
-| 10 | `pages/projects.html` | All 10 projects + side-by-side comparison table |
-| 11–20 | `pages/project-{smarter,honester,healthier,creater,kinder,braver,wiser,fairer,freer,grateful}.html` | One full page per project (Overview, Vision, Books, WebBooks, Tools, Learning Path, Community, Roadmap, Join sub-sections) — all rendered from `js/project-page.js` driven by `<body data-project="slug">` |
-| 21 | `pages/currencies.html` | All 10 currencies + how-credits-work |
-| 22 | `pages/books.html` | 30 books library, by project + by journey |
-| 23 | `pages/book.html` | Sample book chapter |
-| 24 | `pages/webbooks.html` | WebBooks technology · authors / readers / orgs · roadmap |
-| 25 | `pages/journeys.html` | 6 journeys hub |
-| 26–31 | `pages/journey-{reader,learner,builder,educator,partner,contributor}.html` | One page per journey, rendered from `js/journey-page.js` |
-| 32 | `pages/programs.html` | 4 programs hub |
-| 33–36 | `pages/program-{learning,builder,educator,partner}.html` | One per program (rendered from `js/journey-page.js`) |
-| 37 | `pages/community.html` | Community hub |
-| 38 | `pages/discussions.html` | Per-project forums |
-| 39 | `pages/events.html` | Cohorts · talks · retreats |
-| 40 | `pages/contributors.html` | Honour roll |
-| 41 | `pages/library.html` | Curated reading & viewing per project |
-| 42 | `pages/glossary.html` | Words, defined plainly |
-| 43 | `pages/faqs.html` | What everyone asks first |
-| 44 | `pages/news.html` | Field notes |
-| 45 | `pages/about-maher.html` | Author · founder · developer profile |
-| 46 | `pages/contact.html` | Contact form + newsletter |
-| 47 | `pages/join.html` | Universal join form (journey + project picker) |
-| 48 | `pages/privacy.html` · `pages/terms.html` · `pages/404.html` | Legal + not-found |
-| 49 | `pages/heros.html` · `pages/sections.html` · `pages/blocks.html` · `pages/documentations.html` | Re-usable block library inherited from W5D |
+4. **JSON translation files** — 15 files in `i18n/`:
+   ```
+   i18n/common.en.json    common.ar.json    common.fr.json     (~10 KB each)
+   i18n/home.en.json      home.ar.json      home.fr.json       (~4 KB each)
+   i18n/project.en.json   project.ar.json   project.fr.json    (~13 KB each)
+   i18n/books.en.json     books.ar.json     books.fr.json      (~1 KB each)
+   i18n/webbook.en.json   webbook.ar.json   webbook.fr.json    (~3 KB each)
+   ```
+   - `project.<lang>.json` holds `projects_content.<slug>.{tagline, summary, disease, tools[], books[3]{n,t,d,price}, community}` for all 10 slugs.
+   - `webbook.<lang>.json` covers hero / aside / books_section / details / bundle_section / promise / disclosure.
 
-### Forms wired to RESTful Table API
-- `data-newsletter` → `subscribers`
-- `data-contact` → `contact_messages`
-- `data-join` → `ecosystem_joins`
-- `data-demo` → `demo_requests`
+5. **JS files refactored to be 100% i18n-driven**:
+   - **`js/megamenu.js`** — NAV array is structural only; every label flows through `B30I18n.t()`. Project items resolve `projects.<slug>.name/dim` dynamically. Awaits `B30I18n.ready`, re-renders on `B30I18n.onChange`.
+   - **`js/shell.js`** — Nav + footer + dynamic footer-projects list read from i18n. Awaits ready before first paint to avoid key-flicker. Re-renders on language change.
+   - **`js/project-page.js`** — All 10 project pages render through `B30I18n.t('projects_content.<slug>.*')` + `B30I18n.t('project_ui.labels.*')`. **No hardcoded English** anywhere.
+   - **`js/webbook-page.js`** (new, 26 KB) — Per-project WebBook reader, fully i18n-driven.
+
+6. **Animated book cards + CTA buttons** (in `project-page.js` and `webbook-page.js`):
+   - Spine gradient on the left edge (`linear-gradient(180deg, color, accent)`).
+   - Floating accent orb (top-right).
+   - **Diagonal shine sweep** on hover (`.b30-book-card::before` with `transform: translateX(-110% → 110%)`).
+   - **Pulsing price chip** `{price} USDT` (3.2 s ease-in-out animation).
+   - **"Get this book" CTA** with gradient bg + shine-on-hover (`.b30-book-cta`).
+   - CTAs link to `pages/webbook-<slug>.html?book=<idx>` (per-project reader).
+   - Each card declares `data-rv="up"` for staggered scroll-in, and gets `animation-delay` per index.
+   - Fully `prefers-reduced-motion` aware.
+
+7. **10 per-project WebBook reader pages** (`pages/webbook-<slug>.html` for all 10 projects):
+   - Cloned shell from `pages/read-webbook.html` but fully i18n-driven.
+   - Each page is a 1.5 KB thin shell:
+     ```html
+     <body data-prefix="../" data-project="smarter"
+           data-i18n-bundles="common webbook project">
+       <main id="webbook-root"></main>
+     ```
+   - All rendering done by `js/webbook-page.js`. Sections:
+     - **Hero** (project chip, tagline, Open-reader + Back-to-project CTAs)
+     - **Embedded WebBook reader** — iframe to `https://2030b.com/webbook/webbook-v6.html?project=<slug>`, with custom sidebar (TOC from `books[]`, night/sepia/day modes, companion box, action grid)
+     - **Book Details** — 3 animated cards with chapters / audio / languages / exercises / SelfAI bullets
+     - **Bundle CTA** — 3 tiers (1 / 2 / 3 books · 30 / 50 / 75 USDT) with "Most chosen" badge on tier 3
+     - **Promise section** — 5-pillar "A WebBook, not a PDF" grid
+     - **Honest disclosure banner** — explains manual payment verification (Binance Pay deep-link is the only payment path)
+   - All payment buttons emit a `https://app.binance.com/payment/secpay?...` deep-link with project · book · amount baked into the note.
+
+8. **Language switcher UI** — in `shell.js`:
+   - `<button data-lang-toggle>` in the nav opens `#b30-lang-drawer` (fixed-position aside).
+   - Drawer lists all 8 `B30I18n.LANGS` with native names; current lang highlighted; "Default" badge on English.
+   - Click → `B30I18n.setLang(code)` → IndexedDB cache + JSON reload + full shell + page re-render. No page reload.
+
+9. **`index.html` wired to i18n**:
+   - `<body data-i18n-bundles="home common">` added.
+   - All hardcoded English replaced with `data-i18n` attributes (hero, equation strip, projects-section, principles-section, currencies-section, journeys-section, roadmap-section, CTA-section).
+   - The 3 inline `<script>`s (hero-orbits, projects-grid, currencies-strip) now read translated names from `B30I18n.t('projects.<slug>.name')` and re-paint on `B30I18n.onChange`.
+   - Principles list now renders from `home.principles_section.list[]`.
+
+10. **`pages/projects.html` wired to i18n**:
+    - `<body data-i18n-bundles="common">` + `data-i18n` on chip/title/body/table-headers.
+    - Inline script reads `projects.<slug>.name/dim/verse_en` + `status_labels.<status>`.
+    - Re-renders on language change.
+
+### 🚀 Functional entry URIs
+
+**Root pages**:
+| Path | Description |
+|------|-------------|
+| `index.html` | Homepage (i18n: home + common bundles) |
+| `home-2.html`, `home-3.html` | Alternate home layouts |
+
+**Project pages** (all 10, i18n-driven via `js/project-page.js`):
+- `pages/project-{smarter,honester,healthier,creater,kinder,braver,wiser,fairer,freer,grateful}.html`
+- Body: `<body data-prefix="../" data-project="<slug>" data-i18n-bundles="common project">`
+
+**WebBook reader pages** (all 10, new, i18n-driven via `js/webbook-page.js`):
+- `pages/webbook-{smarter,honester,healthier,creater,kinder,braver,wiser,fairer,freer,grateful}.html`
+- Body: `<body data-prefix="../" data-project="<slug>" data-i18n-bundles="common webbook project">`
+- URL params: `?book=<1|2|3>` deep-links to a specific book card (`#book-N`).
+
+**Ecosystem pages**:
+- `pages/{projects,books,webbooks,currencies,journeys,programs,community,events,discussions,...}.html`
+- `pages/projects.html` is wired to i18n. `books.html` and others still hold legacy English; ready for the same wiring pattern (see "Pending").
+
+### 🌍 Adding a new language
+
+To add e.g. Spanish (`es`):
+
+1. Copy each English bundle and translate:
+   ```
+   cp i18n/common.en.json  i18n/common.es.json
+   cp i18n/home.en.json    i18n/home.es.json
+   cp i18n/project.en.json i18n/project.es.json
+   cp i18n/books.en.json   i18n/books.es.json
+   cp i18n/webbook.en.json i18n/webbook.es.json
+   ```
+2. Translate each `"value"` string. Keep keys, `{var}` placeholders, and arrays intact.
+3. Refresh — `es` is already registered in `js/i18n.js LANGS` and will show up in the language drawer.
+
+**No HTML or JS edits are required.** If a key is missing in a language, the engine falls back to English automatically.
+
+### 📦 Data models
+
+- **No tables / no DB**. All content is in:
+  - `js/logos.js` → `B30Logos.PROJECTS[]` (visual/structural metadata: slug, color, accent, year, currency, status).
+  - `i18n/<bundle>.<lang>.json` files (all text and numbers).
+- **Storage services**:
+  - IndexedDB (`b30-i18n` db, `bundles` store, keyPath `key`) — caches loaded JSON bundles.
+  - localStorage (`b30-lang`) — current language code.
+- **Payments**: Binance Pay deep-links (BEP-20 USDT). **Server-side verification is intentionally NOT wired** in this static build — disclosed in the `webbook.disclosure` banner on every webbook reader page.
+
+### 🎨 New CSS (in `css/enhancements.css`)
+
+- `.b30-book-card`, `.b30-book-price`, `.b30-book-cta` — animated book cards with shine + pulse.
+- `.b30-rb-shell`, `.b30-rb-aside`, `.b30-rb-frame-wrap`, `.b30-rb-loading` — embedded WebBook reader layout.
+- `.b30-bundle-card` — 3-tier bundle cards.
+- `@keyframes b30BookEnter`, `b30PricePulse`, `rbSpin`.
+- Full `prefers-reduced-motion` opt-out.
+
+### ✅ Console-verified pages (PlaywrightConsoleCapture, 0 errors)
+
+- `index.html` — 0 errors
+- `pages/project-smarter.html` — 0 errors
+- `pages/projects.html` — 0 errors
+- `pages/webbook-smarter.html` — 0 errors *(the upstream iframe `https://2030b.com/webbook/webbook-v6.html` returns 404 from the sandbox; pre-existing condition, also seen on `read-webbook.html`)*
+
+Only console message across all pages is the standard Tailwind CDN production notice.
 
 ---
 
-## 2 · Functional URIs (entry points)
+## ⏳ Remaining work (Phase 3, not yet done)
 
-### Public pages
-- `/2030b-ecosystem/index.html` — main home
-- `/2030b-ecosystem/home-2.html` — practice-led variant
-- `/2030b-ecosystem/home-3.html` — manifesto variant
-- `/2030b-ecosystem/pages/start-here.html`
-- `/2030b-ecosystem/pages/ecosystem.html`
-- `/2030b-ecosystem/pages/{vision,principles,map,roadmap}.html`
-- `/2030b-ecosystem/pages/projects.html` and `pages/project-{slug}.html`
-- `/2030b-ecosystem/pages/currencies.html`
-- `/2030b-ecosystem/pages/books.html` · `pages/book.html`
-- `/2030b-ecosystem/pages/webbooks.html`
-- `/2030b-ecosystem/pages/journeys.html` and `pages/journey-{slug}.html`
-- `/2030b-ecosystem/pages/programs.html` and `pages/program-{slug}.html`
-- `/2030b-ecosystem/pages/community.html` · `pages/discussions.html` · `pages/events.html` · `pages/contributors.html`
-- `/2030b-ecosystem/pages/{library,glossary,faqs,news}.html`
-- `/2030b-ecosystem/pages/{about-maher,contact,join}.html`
-- `/2030b-ecosystem/pages/{privacy,terms,404}.html`
-- `/2030b-ecosystem/pages/{heros,sections,blocks,documentations}.html` — block library
+| # | Task | Notes |
+|---|------|-------|
+| 1 | **Wire i18n into `pages/books.html`** | Add `<body data-i18n-bundles="common project">`. Replace local `BOOKS` const with `B30I18n.t('projects_content.<slug>.books[]')`. Translate headings using `books_page.*` keys (already in common.{en,ar,fr}.json). |
+| 2 | **Wire i18n into other static pages** | `pages/{vision,principles,ecosystem,roadmap,start-here,community,events,...}.html` still have hardcoded English. Pattern is the same: `data-i18n-bundles` on body + sprinkle `data-i18n` attributes + add a new bundle (e.g. `vision.<lang>.json`) for page-specific copy. |
+| 3 | **Fill the 5 remaining languages** | `es`, `de`, `tr`, `id`, `ur` — translate the 5 JSON files each. No code changes. |
+| 4 | **Server-side payment verification** | Currently disclosed as manual; would need a backend (out of static-site scope). |
+| 5 | **Per-project reader content** | The iframe still loads the generic `webbook-v6.html`. Upstream support for `?project=<slug>` query is assumed but not verified. |
 
-### Query-string parameters
-- `pages/join.html?journey=learner&project=smarter` — pre-fills journey + project on the join form.
+### 💡 Recommended next steps
 
-### REST endpoints (Table API, relative URLs from any page)
-| Method | Path | Body (JSON) |
-|--------|------|-------------|
-| `POST` | `tables/subscribers` | `{ email, source_page, status }` |
-| `POST` | `tables/contact_messages` | `{ name, email, company, topic, message, status }` |
-| `POST` | `tables/ecosystem_joins` | `{ name, email, journey, project_interest, motivation, status }` |
-| `POST` | `tables/demo_requests` | `{ name, work_email, company, team_size, use_case, status }` |
-| `GET`  | `tables/{table}?page&limit&search&sort` | List records |
-| `GET`/`PUT`/`PATCH`/`DELETE` | `tables/{table}/{id}` | Single record |
+1. Run the same `data-i18n` wiring pattern across `books.html` first (the keys already exist).
+2. Add bundle files for other pages (`vision.<lang>.json`, `principles.<lang>.json`, etc.) following the `home.<lang>.json` shape.
+3. Translate the 5 remaining languages — pure JSON work, no HTML/JS touched.
+4. PlaywrightConsoleCapture on every page after wiring, like the 4 already verified.
 
 ---
 
-## 3 · Data models
+## File Modification Ledger (Phase 3)
 
-```
-subscribers        (id, email, source_page, status[active|unsubscribed])
-contact_messages   (id, name, email, company, topic[partnership|contribute|press|support|other], message, status[new|read|replied|archived])
-ecosystem_joins    (id, name, email, journey[reader|learner|builder|educator|partner|contributor], project_interest, motivation, status[new|onboarded|active|paused])
-demo_requests      (id, name, work_email, company, team_size, use_case, status[new|scheduled|completed|declined])
-```
+### Created
+- `js/i18n.js` (10,762 B) — i18n engine
+- `js/webbook-page.js` (26,128 B) — per-project WebBook renderer
+- `i18n/common.{en,ar,fr}.json`
+- `i18n/home.{en,ar,fr}.json`
+- `i18n/project.{en,ar,fr}.json`
+- `i18n/books.{en,ar,fr}.json`
+- `i18n/webbook.{en,ar,fr}.json`
+- `pages/webbook-{smarter,honester,healthier,creater,kinder,braver,wiser,fairer,freer,grateful}.html` (10 files)
 
-System fields (auto): `id`, `gs_project_id`, `gs_table_name`, `created_at`, `updated_at`.
-
----
-
-## 4 · Features not yet implemented (recommended next steps)
-
-1. **Per-project content depth** — each project page currently shares a single template
-   (`js/project-page.js`) with rich narrative for all 10. Consider expanding individual
-   pages with project-specific media, real interview quotes, and per-project blog feeds.
-2. **WebBook reader prototype** — the `webbooks.html` page describes the technology;
-   a real working reader (TOC, version-pinning, marginalia) remains to be built.
-3. **SelfAI demo interfaces** — the page text references SelfAI-S/H/V/… modules. A
-   browser-only mock interface (no LLM API key — clarified in agent constraints)
-   could illustrate the daily exercise loop.
-4. **Cohort calendar** — `events.html` is currently static. Wire to a `cohorts` table
-   and render upcoming dates dynamically.
-5. **Currency ledger demo** — render mock CTC / TIC / VTC balances on a personal dashboard.
-6. **Multi-language toggle** — Arabic / French / Spanish translations are in scope per the
-   WebBooks principles; currently all copy is English.
-7. **Light-mode preview tooling** — a one-click theme-screenshot generator for the doc page.
-8. **Accessibility audit pass** — an end-to-end axe-core run with manual screen-reader review.
-9. **Blog / news CMS** — `news.html` is static; consider a `news_posts` table + dynamic feed.
-10. **Search** — global search across books, glossary, news, projects.
+### Modified
+- `css/style.css` — `.force-visible`, `html.rv-ready` safety net, mega-menu 0.95 opacity rules.
+- `css/enhancements.css` — `.b30-book-card`, `.b30-rb-*` reader, `.b30-bundle-card`, new keyframes.
+- `js/main.js` — `observeRv()`, `MutationObserver` for dynamic `[data-rv]`, `B30Reveal` export, 3.5 s safety timer.
+- `js/megamenu.js` — full rewrite (i18n-driven).
+- `js/shell.js` — full rewrite (i18n nav/footer + `#b30-lang-drawer`).
+- `js/project-page.js` — full rewrite (i18n + animated book cards + CTAs → `webbook-<slug>.html`).
+- `index.html` — `<body data-i18n-bundles>`, `data-i18n` attributes throughout, 3 inline scripts patched.
+- `pages/projects.html` — full rewrite (i18n).
+- `pages/project-{10 slugs}.html` — added `<link rel="stylesheet" href="../css/enhancements.css">`, added `<script src="../js/i18n.js"></script>`, added `data-i18n-bundles="common project"` on body.
 
 ---
 
-## 5 · Project goals & main features
+## Phase 1 + 2 (previous sessions) — summary
 
-**Goals.** Offer a long-term, calm, brand-strong web presence for the 2030B Ecosystem.
-The site is the front door for readers, learners, builders, educators, partners and
-contributors — and the spec for every future project landing inside the ecosystem.
-
-**Main features.**
-- Full 12-section navigation (mega-menu + mobile accordion).
-- 10 project landing pages with sub-section anchors (Overview, Vision, Books, WebBooks,
-  Tools, Learning Path, Community, Roadmap, Join).
-- 10 SVG project logos + 10 SVG currency icons + master ecosystem logo, all auto-rendered.
-- Light/dark theme, fully responsive, gentle animations, prefers-reduced-motion compliant.
-- Forms wired to RESTful Table API (newsletter, contact, ecosystem joins, demo requests).
-- Re-usable block library (heros / sections / blocks / documentations) for spinning up new
-  satellite sites under the same brand.
+- **Phase 1**: Foundation — `index.html`, 10 project pages, `B30Logos` mandala system, glass cards, megamenu, shell partials, theme toggle, reveal observer.
+- **Phase 2**: `latest/ecosystem/` — 11 W5D-cloned landing pages (separate project, console-verified). NOT to be confused with `2030b-ecosystem/` (the project being edited in Phase 3).
 
 ---
 
-## 6 · Public URLs
-
-This is a static site. After publishing via the **Publish tab**, the live URL will be
-provided automatically. Until then, all pages are accessible from the project workspace
-under `/2030b-ecosystem/`.
-
----
-
-## 7 · Tech stack
-
-- **HTML5** + **Tailwind CSS** (CDN) + **CSS custom properties** (`css/style.css`).
-- **Vanilla JavaScript** modules (`js/*.js`) — no build step.
-- **Lucide icons** + **Font Awesome** + **Google Fonts** (Inter, Space Grotesk, Amiri).
-- **RESTful Table API** for data persistence (no backend code required from the agent).
-
----
-
-## 8 · Final-pass UX upgrades (latest)
-
-### Navbar enhancements
-- **Brand-ID text hidden on desktop** (`>=1024px`) via `[data-brand-id-hide]` on `<header>` + CSS rule in `css/enhancements.css`.
-- **Active-state highlighting** for both top-level mega-menu triggers and inner sub-menu links — applied automatically based on `location.pathname`. Mobile accordion links also receive the active marker.
-- **User-profile toggle** (`data-aside-toggle="b30-aside-user"`) → animated slide-in aside panel (Sign in, Sign up, Dashboard, Wallet, Settings).
-- **Language toggle** (`data-aside-toggle="b30-aside-lang"`) → 8-language grid (en, fr, ar, es, de, pt, tr, zh) persisted in `localStorage('b30-lang')`, automatic RTL direction for Arabic.
-- **Animated nav-icon buttons** with hover-lift and a pulsing ring animation; honour `prefers-reduced-motion`.
-
-### Animated logo page loader (fixed)
-- 10-petal mandala SVG with per-petal staggered pulse, breathing core, gradient sliding text, and progress bar — all in `#b30-loader`.
-- **Timing fix**: the loader CSS + DOM is now injected synchronously by `js/logos.js` very early in `<head>`, so it appears **before the page paints** (previously it flashed in only after most of the page had rendered).
-- Hides on `window.load` + 400 ms delay; hard 6-second safety timeout; `enhancements.js` provides a redundant hide path.
-
-### Mega-menu visibility (fixed)
-- **Race condition** between `shell.js` (which injects `[data-mega-host]`) and `megamenu.js` (which builds into it) is solved by:
-  1. `megamenu.js` now retries up to 20× with 80 ms backoff.
-  2. `shell.js` dispatches a `shell:rendered` event after injection; `megamenu.js` rebuilds on it.
-- The mega-menu now appears reliably on every page (root, home variants, all 50+ inner pages).
-
-### Animated SVG logos & icons
-- `js/logos.js` adds `b30-svg-anim` class to rendered `[data-b30-logo]`, `[data-b30-project]`, `[data-b30-currency]` containers.
-- CSS hooks animate petals (idle pulse), spin on hover for the master logo, rotation for tokens, and shine on currency icons.
-- All animations honour `prefers-reduced-motion`.
-
-### Bugs fixed in this final pass
-| Bug | Root cause | Fix |
-| --- | ---------- | --- |
-| Loader appears **after** page paints | `enhancements.js` was loaded async after `DOMContentLoaded` | Boot loader CSS + DOM moved into `js/logos.js` head-early |
-| Mega-menu hidden on many inner pages | `megamenu.js` ran before `shell.js` injected `[data-mega-host]` | Retry loop (20×) + listen for `shell:rendered` event |
-| Animated SVG console errors | CSS targeted `.petal` but JS produced unclassed elements | `data-page-flip` / `data-spine-pulse` hooks added; CSS updated; `transform-box: fill-box` for stable origins |
-| Console errors on inner pages | `enhancements.css` not loaded until late | Inline minimal loader CSS in the boot section of `logos.js` |
-
-### Verification
-Playwright console capture across `index.html`, `pages/start-here.html`, `pages/ecosystem.html` — only the harmless **Tailwind CDN production warning** remains; **no JS errors**, mega-menu selector resolves on every page.
+*Built by Maher · 2030B Ecosystem · A complete human by 2030.*

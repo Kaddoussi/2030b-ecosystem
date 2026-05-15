@@ -1,0 +1,197 @@
+{
+  "project_ui": {
+    "submenu": {
+      "overview": "Overview",
+      "vision": "Vision",
+      "books": "Books",
+      "webbook": "WebBook",
+      "tools": "Tools",
+      "path": "Learning path",
+      "community": "Community",
+      "roadmap": "Roadmap",
+      "join": "Join"
+    },
+    "labels": {
+      "tool": "Tool",
+      "currency": "Currency",
+      "year": "Year",
+      "disease_addressed": "Disease addressed",
+      "vision_chip": "Vision",
+      "anchor_title": "A quiet anchor.",
+      "books_chip": "3 Books",
+      "books_title_suffix": "library.",
+      "all_books_cta": "All 30 books",
+      "read_sample": "Read sample",
+      "buy_book": "Get this book",
+      "book_price": "USDT",
+      "webbook_chip": "WebBook",
+      "webbook_title_prefix": "as a living book.",
+      "webbook_about": "About WebBooks",
+      "webbook_cta": "Open the {project} WebBook",
+      "webbook_lines": {
+        "versioned": "Versioned releases",
+        "multilingual": "Multilingual by design",
+        "accessible": "Accessible-first reading",
+        "citations": "Citations + change log",
+        "marginalia": "Reader marginalia"
+      },
+      "tools_chip": "Tools",
+      "tools_title_prefix": "What's in the",
+      "tools_title_suffix": "toolbox.",
+      "path_chip": "Learning path",
+      "path_title": "The four-level walk.",
+      "path_levels": {
+        "l1_t": "Awareness", "l1_d": "Notice the dimension in your daily life.",
+        "l2_t": "Practice",  "l2_d": "Daily exercises with the project SelfAI.",
+        "l3_t": "Mastery",   "l3_d": "Apply in real systems with reciprocity.",
+        "l4_t": "Service",   "l4_d": "Walk beside others without judgment."
+      },
+      "community_chip": "Community",
+      "community_title": "Walk with others.",
+      "discussions": "Discussions",
+      "events": "Events",
+      "testimonial": "The most generous, least pushy community I've ever joined.",
+      "testimonial_attr_prefix": "— Practitioner,",
+      "testimonial_attr_suffix": "circle",
+      "roadmap_chip": "Roadmap",
+      "roadmap_title_prefix": "Where",
+      "roadmap_title_suffix": "is going.",
+      "roadmap_steps": {
+        "y0_t": "Launch year",    "y0_d": "Foundational books, tools, SelfAI baseline.",
+        "y1_t": "Cohort waves",   "y1_d": "Public learning + builder cohorts in 4-month arcs.",
+        "y2_t": "Educator track", "y2_d": "Teacher curriculum + classroom materials.",
+        "y3_t": "Integration",    "y3_d": "Cross-project SelfAI fusion + global cohorts."
+      },
+      "join_chip": "Join",
+      "join_title_prefix": "Begin",
+      "join_title_suffix": "today.",
+      "join_body": "No commitments. One tiny daily practice. Pause anytime.",
+      "join_name_ph": "Your name",
+      "join_email_ph": "you@domain.com",
+      "join_motivation_ph_prefix": "(Optional) What draws you to",
+      "join_button_prefix": "Join"
+    }
+  },
+  "projects_content": {
+    "smarter": {
+      "tagline": "Train the mind. Reason like a craftsman.",
+      "summary": "Be Smarter is the operational arm of the ecosystem: a daily training ground for human reasoning. Books, exercises, SelfAI-S and CTC credits walk you from awareness of your thought patterns to the mastery of careful argument.",
+      "disease": "Knowledge neglect. Minds that stop reasoning.",
+      "tools": ["Daily reasoning prompts", "CTC credit ledger", "SelfAI-S coach", "Thinking-tools toolbox", "Cohort study circles"],
+      "books": [
+        { "n": "Book 01", "t": "The Reasoning Mind",  "d": "Why your mind needs training, and how to start.",  "price": 30 },
+        { "n": "Book 02", "t": "Tools of Thought",    "d": "The 30 mental moves great thinkers reuse.",         "price": 30 },
+        { "n": "Book 03", "t": "Thinking in Public",  "d": "Reasoning shared, sharpened and survived.",         "price": 30 }
+      ],
+      "community": "Open weekly circles. Share a chain of reasoning, get gentle critique, leave with a sharper mind."
+    },
+    "honester": {
+      "tagline": "Train the conscience. Mean what you say.",
+      "summary": "Be Honester is about restoring trust — first inside the self, then between people. TIC tokens reward consistent integrity, and SelfAI-H walks you through truth-tests of daily life.",
+      "disease": "Trust crisis. Words that no longer mean what they say.",
+      "tools": ["Daily integrity check-in", "TIC trust ledger", "SelfAI-H mirror", "Conflict-honesty templates", "Promise tracker"],
+      "books": [
+        { "n": "Book 04", "t": "The Inner Witness",   "d": "Listening to the quiet voice that knows.",   "price": 30 },
+        { "n": "Book 05", "t": "Promises We Keep",    "d": "A small economy of trust, kept by hand.",    "price": 30 },
+        { "n": "Book 06", "t": "Honest Conflict",     "d": "How to fight without lying, and stay friends.","price": 30 }
+      ],
+      "community": "Honesty circles where the cost of truth is shared and the practice is gentle."
+    },
+    "healthier": {
+      "tagline": "Train the body. Honor the vessel.",
+      "summary": "Be Healthier reclaims the body as a partner in living, not a thing to be optimized. VTC credits track quiet daily care; SelfAI-V personalizes practice to your real life.",
+      "disease": "Physical neglect. Bodies treated like accessories.",
+      "tools": ["Daily body check-in", "VTC vitality ledger", "SelfAI-V coach", "Sleep / move / eat journal", "Recovery protocols"],
+      "books": [
+        { "n": "Book 07", "t": "Bodies Are Not Machines","d": "The end of optimization, the start of partnership.","price": 30 },
+        { "n": "Book 08", "t": "A Smaller Day",         "d": "Small daily practices that compound across decades.","price": 30 },
+        { "n": "Book 09", "t": "Resting Well",          "d": "The forgotten skill of restoration.",                 "price": 30 }
+      ],
+      "community": "Movement-friendly community spaces, asynchronous and non-judgmental."
+    },
+    "creater": {
+      "tagline": "Train the imagination. Make new things kindly.",
+      "summary": "Be Creater wakes up the dormant gift of imagination — without making it a performance. INC credits reward making, sharing, and helping others make.",
+      "disease": "Death of imagination. Copy-paste lives.",
+      "tools": ["Daily imagination prompts", "INC innovation ledger", "SelfAI-C muse", "Project-in-public templates", "Critique without cruelty kit"],
+      "books": [
+        { "n": "Book 10", "t": "The Idle Imagination",     "d": "Why daydreaming is a discipline, not a distraction.","price": 30 },
+        { "n": "Book 11", "t": "Make a Tiny Thing",        "d": "A 30-day path from blank page to shipped piece.",    "price": 30 },
+        { "n": "Book 12", "t": "Critique Without Cruelty", "d": "How to give and receive feedback that grows people.","price": 30 }
+      ],
+      "community": "Make-and-share circles, not show-and-tell. Process is honored, not just the polish."
+    },
+    "kinder": {
+      "tagline": "Train the spirit. Love is a practice.",
+      "summary": "Be Kinder treats compassion as a craft. SCC credits flow when you accompany someone in difficulty. SelfAI-K helps you notice the moments where kindness is possible.",
+      "disease": "Loneliness epidemic. Spirits without contact.",
+      "tools": ["Daily kindness prompt", "SCC compassion ledger", "SelfAI-K listener", "Witnessing protocols", "Boundaries with mercy"],
+      "books": [
+        { "n": "Book 13", "t": "Kindness Is a Skill",      "d": "Why love must be practiced, not assumed.","price": 30 },
+        { "n": "Book 14", "t": "How to Sit With Someone",  "d": "The lost art of being present.",          "price": 30 },
+        { "n": "Book 15", "t": "Mercy Without Burnout",    "d": "Loving people without losing yourself.", "price": 30 }
+      ],
+      "community": "Quiet listening circles, hospice-light practice groups, kind-language clinics."
+    },
+    "braver": {
+      "tagline": "Train the will. Move when it is hard.",
+      "summary": "Be Braver is a long-term practice of doing the right thing while afraid. WPC credits track tiny acts of courage. SelfAI-Br helps you scale fear down to a doable size.",
+      "disease": "Quiet despair. Wills without courage.",
+      "tools": ["Daily fear inventory", "WPC courage ledger", "SelfAI-Br coach", "Tiny-courage protocols", "Recovery-after-failure kit"],
+      "books": [
+        { "n": "Book 16", "t": "The Smallest Brave Thing","d": "Why courage is built one tiny step at a time.","price": 30 },
+        { "n": "Book 17", "t": "After Failure",           "d": "The 7-day return to action.",                  "price": 30 },
+        { "n": "Book 18", "t": "Brave Together",          "d": "How groups carry courage when individuals run dry.","price": 30 }
+      ],
+      "community": "Pact partners, fear-naming circles, bravery sponsors."
+    },
+    "wiser": {
+      "tagline": "Train the wisdom. See further than information.",
+      "summary": "Be Wiser is the slow companion of the fast Smarter. WDC credits reward depth, patience, and the integration of knowledge into life. SelfAI-W invites pause.",
+      "disease": "Information without wisdom. Speed without depth.",
+      "tools": ["Weekly reflection prompt", "WDC wisdom ledger", "SelfAI-W elder voice", "Long-arc journaling", "Wisdom interviews"],
+      "books": [
+        { "n": "Book 19", "t": "The Slow Knower",        "d": "How wisdom grows under conditions of patience.","price": 30 },
+        { "n": "Book 20", "t": "Asking Better Questions","d": "The questions that change everything.",        "price": 30 },
+        { "n": "Book 21", "t": "Wisdom in Public",       "d": "How to lead with depth in a fast world.",       "price": 30 }
+      ],
+      "community": "Elder–learner pairings, slow-reading circles, wisdom interviews archive."
+    },
+    "fairer": {
+      "tagline": "Train the sense of justice. Stand the smallest up.",
+      "summary": "Be Fairer is justice as daily practice — at home, at work, in the public square. JEC credits reward standing for those without leverage.",
+      "disease": "Injustice fatigue. The powerful protected, the small ignored.",
+      "tools": ["Daily fairness audit", "JEC justice ledger", "SelfAI-F advocate", "Power-mapping templates", "Repair protocols"],
+      "books": [
+        { "n": "Book 22", "t": "A Smaller Justice",       "d": "Justice in the room you are in, today.",   "price": 30 },
+        { "n": "Book 23", "t": "Repair Before Reform",    "d": "Why repair must precede reform.",          "price": 30 },
+        { "n": "Book 24", "t": "Power, Honestly",         "d": "Naming power without weaponizing it.",     "price": 30 }
+      ],
+      "community": "Power-mapping clinics, mediator pools, repair circles."
+    },
+    "freer": {
+      "tagline": "Train the inner freedom. Choose, don't react.",
+      "summary": "Be Freer untangles the chains we mistake for identity. FLC credits track moments of conscious choice. SelfAI-Fr gently reveals automatic patterns.",
+      "disease": "Inner unfreedom. Chains we mistake for identity.",
+      "tools": ["Pattern noticing prompt", "FLC freedom ledger", "SelfAI-Fr observer", "Trigger-to-choice maps", "Unbinding rituals"],
+      "books": [
+        { "n": "Book 25", "t": "The Quiet Cage",          "d": "How freedom is lost without anyone locking the door.","price": 30 },
+        { "n": "Book 26", "t": "From Reaction to Choice", "d": "Practical steps for the in-between moment.",          "price": 30 },
+        { "n": "Book 27", "t": "Free People, Free Systems","d": "Inner freedom and outer institutions.",              "price": 30 }
+      ],
+      "community": "Pattern-naming groups, choice-coaches, unbinding retreats."
+    },
+    "grateful": {
+      "tagline": "Train gratitude. Notice what is already given.",
+      "summary": "Be Grateful trains the eye to see what is already present. GRC credits track the practice. SelfAI-G whispers reminders of the daily abundance most of us walk past.",
+      "disease": "Insatiability. Eyes always on what is missing.",
+      "tools": ["Daily gratitude prompt", "GRC gratitude ledger", "SelfAI-G witness", "Letter-of-thanks templates", "Sufficiency journal"],
+      "books": [
+        { "n": "Book 28", "t": "Already Given",     "d": "A theology of attention.",                                  "price": 30 },
+        { "n": "Book 29", "t": "Letters of Thanks", "d": "A practice that changes both writer and receiver.",         "price": 30 },
+        { "n": "Book 30", "t": "Enough",            "d": "How sufficiency becomes a public good.",                    "price": 30 }
+      ],
+      "community": "Letter-writing circles, daily-thanks pods, sufficiency salons."
+    }
+  }
+}
