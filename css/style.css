@@ -97,13 +97,13 @@ body {
 
 /* ---------- Glass cards ---------- */
 .glass {
-  background: rgba(255,255,255);
+  background: rgba(255,255,255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(15,23,42,0.06);
 }
 .dark .glass {
-  background: rgba(15,23,42);
+  background: rgba(15,23,42, 0.95);
   border: 1px solid rgba(148,163,184,0.12);
 }
 
